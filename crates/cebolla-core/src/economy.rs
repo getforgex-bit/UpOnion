@@ -3,6 +3,7 @@ use crate::view::WalletView;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Wallet {
     /// Puntos de ascenso / cebolla (se ganan jugando, se gastan en capas).
     pub ascent_points: f64,
