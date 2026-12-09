@@ -117,14 +117,41 @@ export function paperTile(paper: Paper, ratio: number) {
       fibres(ctx, random, 140, "rgba(255,241,218,.45)", 8);
       break;
     case "Watercolor":
-      for (const [x, y, radius, color] of [[58, 56, 52, "133,92,135"], [182, 158, 56, "128,147,116"]] as const) {
-        const wash = ctx.createRadialGradient(x, y, 4, x, y, radius);
-        wash.addColorStop(0, `rgba(${color},.21)`);
-        wash.addColorStop(.63, `rgba(${color},.16)`);
-        wash.addColorStop(.85, `rgba(${color},.13)`);
-        wash.addColorStop(1, `rgba(${color},0)`);
-        ctx.fillStyle = wash;
-        ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+      for (const [x, y, radius, color] of [[52, 57, 43, "146,79,133"], [177, 150, 50, "92,134,119"]] as const) {
+        // Frentes de agua desiguales y pequeñas gotas sobre la fibra.
+        const angle = random() * Math.PI * 2;
+        const rim = Array.from({ length: 12 }, () => .72 + random() * .32);
+        for (let pass = 0; pass < 3; pass++) {
+          const span = radius * (1 + pass * .15);
+          ctx.fillStyle = `rgba(${color},${pass === 0 ? .10 : .065})`;
+          ctx.beginPath();
+          for (let i = 0; i < rim.length; i++) {
+            const t = angle + i * 2 * Math.PI / rim.length;
+            const next = angle + (i + 1) * 2 * Math.PI / rim.length;
+            const px = x + Math.cos(t) * rim[i] * span;
+            const py = y + Math.sin(t) * rim[i] * span * .77;
+            const nx = x + Math.cos(next) * rim[(i + 1) % rim.length] * span;
+            const ny = y + Math.sin(next) * rim[(i + 1) % rim.length] * span * .77;
+            if (i === 0) {
+              const last = angle + (rim.length - 1) * 2 * Math.PI / rim.length;
+              const lx = x + Math.cos(last) * rim[rim.length - 1] * span;
+              const ly = y + Math.sin(last) * rim[rim.length - 1] * span * .77;
+              ctx.moveTo((lx + px) / 2, (ly + py) / 2);
+            }
+            ctx.quadraticCurveTo(px, py, (px + nx) / 2, (py + ny) / 2);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.fillStyle = `rgba(${color},.14)`;
+        for (let drop = 0; drop < 7; drop++) {
+          const t = random() * Math.PI * 2;
+          const distance = radius * (1.05 + random() * .34);
+          ctx.beginPath();
+          ctx.ellipse(x + Math.cos(t) * distance, y + Math.sin(t) * distance * .79,
+            1.1 + random() * 2.8, 1 + random() * 1.6, t, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       break;
     case "Cork":
