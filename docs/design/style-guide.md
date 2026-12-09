@@ -17,10 +17,10 @@ Usa `system-ui, sans-serif` para cifras de portal, controles y textos de apoyo. 
 ## Trazo y siluetas
 
 - Paredes con borde de 1,35 px CSS y marcas interiores de 1,05 px. El contorno varía de forma estable entre el 79 % y el 105 % del semigrosor en cada lado según `styleSeed`. Conserva los extremos del segmento y las aperturas del recorrido.
-- Cada cebolla muestra un núcleo y un anillo por capa. Al perder capas, se ve un corte más pequeño, con el núcleo crema aún visible. El ápice se orienta según la normal de la superficie al adherirse. Ocho tintas y cuatro marcas interiores permiten distinguir hasta 32 cebollas activas. Una cebolla conserva su combinación durante toda su vida activa.
+- Cada cebolla muestra un núcleo y un anillo por capa. Al perder capas, se ve un corte más pequeño, con el núcleo crema aún visible. El rayado corto sigue los bordes irregulares de las capas. El ápice se orienta según la normal de la superficie al adherirse. Los ojos grandes y la sonrisa permanecen derechos durante el movimiento. Ocho tintas y cuatro marcas junto a la raíz permiten distinguir hasta 32 cebollas activas. Una cebolla conserva su combinación durante toda su vida activa.
 - El sello de capas es redondo, ciruela y marcado con arcos y `+cantidad`. El sello de clonación es angular, oliva y marcado con dos siluetas y `×factor`. La forma y el signo distinguen ambos portales aun si sus colores se perciben de manera similar.
 - El cañón de inicio usa piel ciruela, boca negra y base de madera. La tira de la capa desprendida conserva el perfil curvo del recorte de cebolla.
-- El icono de instalación lleva la cebolla ciruela sobre papel. Su variante enmascarable centra la ilustración en el 69 % del ancho, sobre un fondo opaco que llega a las esquinas. [Originales vectoriales](../../web/assets/world)
+- El icono de instalación lleva la cebolla ciruela sobre papel. Su variante enmascarable mantiene el bulbo dentro del área segura, sobre un fondo opaco que llega a las esquinas. [Originales vectoriales](../../web/assets/world)
 
 ## Materiales en orden de ascenso
 

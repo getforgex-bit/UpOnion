@@ -36,70 +36,135 @@ const themes = [
 function onionOutline(ctx: DrawingContext, radius: number, sway: number) {
   ctx.beginPath();
   ctx.moveTo(sway * radius, -radius);
-  ctx.bezierCurveTo(.20 * radius, -.62 * radius, .97 * radius, -.38 * radius, .95 * radius, .15 * radius);
-  ctx.bezierCurveTo(.99 * radius, .58 * radius, .56 * radius, .90 * radius, .03 * radius, .90 * radius);
-  ctx.bezierCurveTo(-.48 * radius, .89 * radius, -.96 * radius, .62 * radius, -.95 * radius, .15 * radius);
-  ctx.bezierCurveTo(-.94 * radius, -.39 * radius, -.24 * radius, -.65 * radius, sway * radius, -radius);
+  ctx.bezierCurveTo(.11 * radius, -.80 * radius, .39 * radius, -.71 * radius, .58 * radius, -.52 * radius);
+  ctx.bezierCurveTo(.81 * radius, -.33 * radius, .99 * radius, -.30 * radius, .97 * radius, .17 * radius);
+  ctx.bezierCurveTo(.96 * radius, .57 * radius, .65 * radius, .86 * radius, .23 * radius, .87 * radius);
+  ctx.bezierCurveTo(-.08 * radius, .94 * radius, -.49 * radius, .85 * radius, -.72 * radius, .66 * radius);
+  ctx.bezierCurveTo(-.99 * radius, .44 * radius, -1.06 * radius, .08 * radius, -.86 * radius, -.24 * radius);
+  ctx.bezierCurveTo(-.75 * radius, -.45 * radius, -.56 * radius, -.53 * radius, -.36 * radius, -.66 * radius);
+  ctx.bezierCurveTo(-.20 * radius, -.75 * radius, (sway - .04) * radius, -.87 * radius, sway * radius, -radius);
   ctx.closePath();
 }
 
+function sketchRing(ctx: DrawingContext, radius: number, wobble: number, ink: string, fill: string, line: number, random: () => number) {
+  onionOutline(ctx, radius, wobble);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = line;
+  ctx.stroke();
+
+  // Presión desigual del lápiz y rayado corto, recortado a esta capa.
+  ctx.save();
+  ctx.clip();
+  ctx.globalAlpha = .32;
+  ctx.lineWidth = .012;
+  ctx.beginPath();
+  for (let i = 0; i < Math.ceil(radius * 24); i++) {
+    const t = random() * 2 * Math.PI;
+    const x = Math.cos(t) * radius * (.78 + .14 * random());
+    const y = Math.sin(t) * radius * (.72 + .16 * random());
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + .04 + .07 * random(), y - .03 - .07 * random());
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
 function onionSprite(size: number, ratio: number, layers: number, maxLayers: number, identity: number) {
-  const side = Math.max(32, Math.round(size * ratio));
-  const image = makeSurface(side, side);
-  const ctx = drawingContext(image);
+  const side = Math.max(48, Math.round(size * ratio));
+  const body = makeSurface(side, side);
+  const ctx = drawingContext(body);
   const [ink, skin, inner] = themes[identity % themes.length];
-  const badge = Math.floor(identity / themes.length) % 4;
-  const innerRadius = .40;
+  const innerRadius = .52;
   const denominator = Math.max(1, layers, maxLayers);
   const outline = innerRadius + (1 - innerRadius) * layers / denominator;
+  // Variar el trazo por identidad, sin cambiarlo al perder una capa.
   ctx.translate(side / 2, side / 2);
   ctx.scale(side / 2.5, side / 2.5);
   ctx.lineJoin = "round";
+  ctx.lineCap = "round";
 
   ctx.save();
-  ctx.translate(.035, .10);
-  onionOutline(ctx, outline + .025, .04);
-  ctx.fillStyle = "rgba(47,31,32,.22)";
+  ctx.translate(.037, .071);
+  onionOutline(ctx, outline, .10);
+  ctx.fillStyle = "rgba(69,42,39,.19)";
   ctx.fill();
   ctx.restore();
 
   for (let ring = layers; ring >= 0; ring--) {
     const radius = innerRadius + (1 - innerRadius) * ring / denominator;
-    onionOutline(ctx, radius, ring % 2 ? .06 : -.025);
-    ctx.fillStyle = ring === 0 ? "#fbdfd7" : (layers - ring) % 2 ? inner : skin;
-    ctx.fill();
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = ring === layers ? .048 : Math.min(.020, .21 / denominator);
-    ctx.stroke();
+    const random = randomFor(1483 + ring * 79 + identity * 307);
+    const sway = .09 + (random() - .5) * .126;
+    sketchRing(ctx, radius, sway, ink, ring === 0 ? "#f9ddcc" : ring % 2 ? inner : skin,
+      ring === layers ? .056 : Math.min(.025, .25 / denominator), random);
   }
 
-  ctx.strokeStyle = "rgba(255,246,230,.76)";
-  ctx.lineWidth = .032;
-  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(255,246,224,.76)";
+  ctx.lineWidth = .028;
   ctx.beginPath();
-  ctx.moveTo(-outline * .69, -outline * .19);
-  ctx.quadraticCurveTo(-outline * .83, .05 * outline, -outline * .73, .27 * outline);
+  ctx.moveTo(-outline * .58, -outline * .35);
+  ctx.bezierCurveTo(-outline * .79, -outline * .18, -outline * .88, .02 * outline, -outline * .86, .15 * outline);
   ctx.stroke();
 
-  // Ocho tintas por cuatro marcas permiten seguir hasta 32 cuerpos activos.
+  // Pelusa de la raíz y una marca de tinta por cada familia de color.
+  const badge = Math.floor(identity / themes.length) % 4;
   ctx.strokeStyle = ink;
-  ctx.fillStyle = ink;
-  ctx.lineWidth = .069;
+  ctx.lineWidth = .029;
   ctx.beginPath();
-  if (badge === 0) {
-    ctx.arc(.02, .06, .036, 0, 2 * Math.PI);
-    ctx.fill();
-  } else {
-    ctx.moveTo(-.055, .065); ctx.lineTo(.075, .065);
-    if (badge === 2) { ctx.moveTo(.01, 0); ctx.lineTo(.01, .13); }
-    if (badge === 3) { ctx.moveTo(-.055, -.015); ctx.lineTo(.075, -.015); }
-    ctx.stroke();
+  ctx.moveTo(-outline * .12, outline * .85);
+  ctx.quadraticCurveTo(-outline * .19, outline * .99, -outline * .30, outline * 1.01);
+  ctx.moveTo(outline * .02, outline * .87);
+  ctx.quadraticCurveTo(outline * .04, outline * 1.01, -outline * .016, outline * 1.07);
+  ctx.moveTo(outline * .18, outline * .86);
+  ctx.quadraticCurveTo(outline * .21, outline * .96, outline * .29, outline);
+  for (let mark = 0; mark <= badge; mark++) {
+    const x = outline * (.26 + mark * .078);
+    const y = outline * (.50 + mark * .012);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + outline * .036, y - outline * .071);
   }
-  return image;
+  ctx.stroke();
+  return body;
+}
+
+function onionFace() {
+  const side = 96;
+  const face = makeSurface(side, side);
+  const ctx = drawingContext(face);
+  ctx.translate(side / 2, side / 2);
+  ctx.scale(side / 2.5, side / 2.5);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#412830";
+  for (const [x, y, tilt] of [[-.145, -.024, -.15], [.146, -.041, .09]]) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, .124, .159, tilt, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff6df";
+    ctx.fill();
+    ctx.lineWidth = .032;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(x + .015, y + .010, .080, .107, tilt, 0, Math.PI * 2);
+    ctx.fillStyle = "#3b272d";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x - .012, y - .031, .024, .030, tilt, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff7e7";
+    ctx.fill();
+  }
+  ctx.strokeStyle = "#8e494e";
+  ctx.lineWidth = .029;
+  ctx.beginPath();
+  ctx.moveTo(-.063, .182);
+  ctx.quadraticCurveTo(.007, .247, .082, .164);
+  ctx.stroke();
+  return face;
 }
 
 export function createOnionPainter() {
   const cache = new Map<string, ReturnType<typeof onionSprite>>();
+  const face = onionFace();
   return {
     clear: () => cache.clear(),
     draw(ctx: CanvasRenderingContext2D, onion: OnionView, identity: number, map: ScreenMap, ratio: number, reduced: boolean) {
@@ -116,8 +181,11 @@ export function createOnionPainter() {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
-      ctx.drawImage(image, -radius * 1.25, -radius * 1.25, radius * 2.5, radius * 2.5);
+      const half = radius * 1.25;
+      ctx.drawImage(image, -half, -half, half * 2, half * 2);
       ctx.restore();
+      // La cara se mantiene derecha cuando el bulbo gira con la pared o el vuelo.
+      ctx.drawImage(face, x - half, y - half, half * 2, half * 2);
     },
   };
 }
@@ -128,7 +196,7 @@ function wallArt(wall: WallView, length: number): WallArt {
   const random = randomFor(wall.styleSeed);
   const outline = new Path2D(), strokes = new Path2D();
   const thickness = wall.halfThickness;
-  const points = Math.max(3, Math.min(56, Math.ceil(length / .16)));
+  const points = Math.max(4, Math.min(70, Math.ceil(length / .10)));
   outline.moveTo(-thickness * .45, 0);
   for (let i = 0; i <= points; i++) {
     outline.lineTo(i * length / points, -thickness * (.79 + random() * .26));
@@ -142,7 +210,10 @@ function wallArt(wall: WallView, length: number): WallArt {
   for (let x = ink.spacing * .58; x < length - ink.slant; x += ink.spacing) {
     const jitter = random() * ink.spacing * .22;
     strokes.moveTo(x + jitter, -thickness * (.40 + random() * .23));
-    strokes.lineTo(x + jitter + ink.slant, thickness * (.28 + random() * .3));
+    const end = x + jitter + ink.slant;
+    strokes.quadraticCurveTo((x + jitter + end) / 2 + .03, thickness * .03, end, thickness * (.28 + random() * .3));
+    strokes.moveTo(end + .04, thickness * .44);
+    strokes.lineTo(end + .01, thickness * .14);
   }
   return { outline, strokes, length, seed: wall.styleSeed, thickness, material: wall.material };
 }
