@@ -2,5 +2,6 @@
 **/node_modules
 web/dist
 web/src/core/wasm-pkg
+web/e2e/out/
 *.log
 .DS_Store
