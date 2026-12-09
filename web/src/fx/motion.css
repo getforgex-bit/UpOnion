@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: no-preference) {
+  #world.fx-onion-lost {
+    animation: fx-onion-lost 150ms ease-out;
+  }
+
+  @keyframes fx-onion-lost {
+    20% { translate: -1.5px 0; }
+    43% { translate: 1.25px 0; }
+    67% { translate: -0.6px 0; }
+    100% { translate: 0 0; }
+  }
+}
