@@ -39,7 +39,7 @@ max_active_onions = 32       # tope de clones simultáneos (rendimiento móvil, 
 start_flight_time = 0.9      # duración del vuelo del cañón de inicio
 
 [camera]
-leader_screen_frac = 0.62    # altura en pantalla de la cebolla más alta (0 abajo, 1 arriba)
+leader_screen_frac = 0.42    # altura en pantalla de la cebolla más alta (0 abajo, 1 arriba); deja ver ~4 paredes por delante
 bottom_margin = 1.4          # margen bajo la cebolla adherida más baja
 smoothing = 6.0              # 1/s, suavizado exponencial
 default_aspect = 0.5         # ancho/alto si el frontend aún no informó del viewport

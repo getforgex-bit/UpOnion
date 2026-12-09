@@ -1,8 +1,9 @@
-//! Parámetros de balance. Fuente única: `assets/balance.toml` (embebido en compilación).
+//! Parámetros de balance. Fuente única: `assets/balance.toml`, convertido a JSON por `build.rs`
+//! y embebido en compilación.
 
 use serde::{Deserialize, Serialize};
 
-const DEFAULT_TOML: &str = include_str!("../../../assets/balance.toml");
+const DEFAULT_JSON: &str = include_str!(concat!(env!("OUT_DIR"), "/balance.json"));
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Config {
@@ -147,14 +148,20 @@ pub struct StartConfig {
 }
 
 impl Config {
+    /// Carga un balance alternativo en TOML (mismo esquema que `assets/balance.toml`).
+    #[cfg(feature = "toml")]
     pub fn from_toml_str(s: &str) -> Result<Self, String> {
         toml::from_str(s).map_err(|e| e.to_string())
+    }
+
+    pub fn from_json_str(s: &str) -> Result<Self, String> {
+        serde_json::from_str(s).map_err(|e| e.to_string())
     }
 }
 
 impl Default for Config {
     fn default() -> Self {
-        Self::from_toml_str(DEFAULT_TOML).expect("assets/balance.toml inválido")
+        Self::from_json_str(DEFAULT_JSON).expect("assets/balance.toml inválido")
     }
 }
 

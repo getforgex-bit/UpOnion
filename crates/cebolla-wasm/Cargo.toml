@@ -10,6 +10,6 @@ publish.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-cebolla-core = { path = "../cebolla-core" }
+cebolla-core = { path = "../cebolla-core", default-features = false }
 # Versión exacta: debe coincidir con wasm-bindgen-cli (ver scripts/build-wasm.sh).
 wasm-bindgen = "=0.2.130"
