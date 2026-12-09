@@ -81,7 +81,7 @@ export const uiMarkup = `
       <div class="notebook-page-content">
         <article class="notebook-card">
           <div class="notebook-card-heading"><h2>Máquina de saltos</h2><strong class="notebook-tag" data-value="gym-multiplier"></strong></div>
-          <div class="notebook-machine notebook-trampoline" data-view="trampoline" aria-label="Trampolín">
+          <div class="notebook-machine notebook-trampoline" data-view="trampoline">
             <div class="notebook-jumper" data-view="jumper">${icon("onions")}</div>
             <div class="notebook-spring" aria-hidden="true"></div>
             <div class="notebook-circles" data-view="circles"></div>
