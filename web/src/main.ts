@@ -9,6 +9,7 @@ import { createUI as createFinalUI } from "./ui";
 import { createDebugRenderer } from "./debug/debug-renderer";
 import { createDebugUI } from "./debug/debug-ui";
 import { createFx } from "./fx";
+import { registerServiceWorker } from "./app/pwa";
 
 const SAVE_KEY = "cebolla.save.v1";
 const AUTOSAVE_MS = 5000;
@@ -76,4 +77,5 @@ async function main() {
   (window as unknown as { __cebolla: unknown }).__cebolla = { core, kind };
 }
 
+registerServiceWorker();
 main();

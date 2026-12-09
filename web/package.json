@@ -7,7 +7,9 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "wasm": "bash ../scripts/build-wasm.sh",
+    "e2e": "node e2e/run.cjs"
   },
   "devDependencies": {
     "typescript": "7.0.2",
