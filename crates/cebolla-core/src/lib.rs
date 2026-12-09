@@ -7,12 +7,14 @@
 //! - Sonnet A: world
 //! - Sonnet B: economy, progression, shop, gym, save
 
+pub mod bot;
 pub mod config;
 pub mod economy;
 pub mod events;
 pub mod game;
 pub mod gym;
 pub mod math;
+pub mod onion;
 pub mod physics;
 pub mod progression;
 pub mod rng;

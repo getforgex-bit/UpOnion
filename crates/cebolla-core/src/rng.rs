@@ -31,7 +31,7 @@ impl Rng {
     }
     /// Entero uniforme en [0, n). n debe ser > 0.
     pub fn below(&mut self, n: u32) -> u32 {
-        ((self.next_u64() >> 32) * n as u64 >> 32) as u32
+        (((self.next_u64() >> 32) * n as u64) >> 32) as u32
     }
     /// true con probabilidad p.
     pub fn chance(&mut self, p: f32) -> bool {

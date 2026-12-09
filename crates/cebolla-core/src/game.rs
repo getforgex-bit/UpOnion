@@ -186,14 +186,14 @@ impl Game {
 
     /// Abandona/cierra la partida. Lo ganado ya está en la cartera.
     pub fn end_run(&mut self) {
-        if let Some(run) = self.run.take() {
-            if run.status() != RunStatus::GameOver {
-                let (score, h) = (run.score(), run.max_height());
-                let st = &mut self.meta.stats;
-                st.best_score = st.best_score.max(score);
-                st.best_height = st.best_height.max(h);
-                self.events.push(GameEvent::RunEnded { score, max_height: h });
-            }
+        if let Some(run) = self.run.take()
+            && run.status() != RunStatus::GameOver
+        {
+            let (score, h) = (run.score(), run.max_height());
+            let st = &mut self.meta.stats;
+            st.best_score = st.best_score.max(score);
+            st.best_height = st.best_height.max(h);
+            self.events.push(GameEvent::RunEnded { score, max_height: h });
         }
         self.gesture = None;
     }

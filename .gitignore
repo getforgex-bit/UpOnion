@@ -4,3 +4,4 @@ web/dist
 web/src/core/wasm-pkg
 *.log
 .DS_Store
+/.claude/
