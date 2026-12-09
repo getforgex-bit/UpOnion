@@ -133,14 +133,7 @@ mod tests {
         assert_eq!((p.stage, p.max_layers), (1, c.onion.start_layers));
         assert_eq!(p.reserves, c.onion.start_reserves + c.onion.reserves_per_rebirth);
         assert_eq!(p.layer_cap(&c), c.onion.stage_cap_base + c.onion.stage_cap_step);
-        assert_eq!(
-            ev,
-            vec![GameEvent::OnionRebirth {
-                stage: 1,
-                reserves: p.reserves,
-                layer_cap: p.layer_cap(&c)
-            }]
-        );
+        assert_eq!(ev, vec![GameEvent::OnionRebirth { stage: 1, reserves: p.reserves, layer_cap: p.layer_cap(&c) }]);
         assert_eq!(w, wallet_before);
         assert_eq!(jump, jump_before);
         assert!(!p.can_rebirth(&c));

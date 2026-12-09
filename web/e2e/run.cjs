@@ -77,13 +77,24 @@ async function runScenario(page, base, core) {
   const status = () => page.evaluate(() => window.__cebolla.core.snapshot().run?.status ?? null);
   let impact = false;
   let score = 0;
-  for (let attempt = 0; attempt < 6 && !impact; attempt++) {
+  for (let attempt = 0; attempt < 8 && !impact; attempt++) {
     // La partida puede acabar sola (la cebolla cae): se reinicia con el botón.
     const st = await status();
     if (st === null || st === "GameOver") await page.click('[data-act="start"]');
     await page.waitForFunction(() => window.__cebolla.core.snapshot().run?.status === "Playing", null, { timeout: 10000 });
-    for (let i = 0; i < 6 && !impact && (await status()) === "Playing"; i++) {
-      await swipe(page, cx, box.y + box.height * 0.75, cx + (i % 2 ? 70 : -70), box.y + box.height * 0.75 - 140);
+    // Apunta hacia el centro del mundo (donde están las paredes opuestas) barriendo elevaciones.
+    const ANGLES = [40, 55, 30, 65, 48, 25, 72, 35];
+    for (let i = 0; i < 8 && !impact && (await status()) === "Playing"; i++) {
+      const o = await page.evaluate(() => {
+        const r = window.__cebolla.core.snapshot().run;
+        const s = r.onions.find((x) => x.state === "Stuck");
+        return s ? { x: s.pos.x, w: r.worldWidth } : null;
+      });
+      if (!o) { await sleep(300); continue; }
+      const side = o.x < o.w / 2 ? 1 : -1;
+      const rad = (ANGLES[(attempt * 3 + i) % ANGLES.length] * Math.PI) / 180;
+      const y0 = box.y + box.height * 0.75;
+      await swipe(page, cx, y0, cx + side * Math.cos(rad) * 150, y0 - Math.sin(rad) * 150);
       await sleep(500);
       impact = await page.evaluate(() => window.__events.some((e) => e.type === "Impact"));
       score = Math.max(score, await page.evaluate(() => window.__cebolla.core.snapshot().run?.score ?? 0));

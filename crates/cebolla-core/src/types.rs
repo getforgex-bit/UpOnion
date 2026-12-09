@@ -112,12 +112,8 @@ pub enum UpgradeId {
 }
 
 impl UpgradeId {
-    pub const ALL: [UpgradeId; 4] = [
-        UpgradeId::Power,
-        UpgradeId::Reach,
-        UpgradeId::StartImpulse,
-        UpgradeId::Resistance,
-    ];
+    pub const ALL: [UpgradeId; 4] =
+        [UpgradeId::Power, UpgradeId::Reach, UpgradeId::StartImpulse, UpgradeId::Resistance];
     pub fn index(self) -> usize {
         match self {
             UpgradeId::Power => 0,

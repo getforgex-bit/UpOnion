@@ -72,7 +72,8 @@ impl World {
             let i = self.index;
             let y = wc.first_wall_y + i as f32 * 2.6 + self.rng.range_f32(0.0, 0.8);
             let left = i % 2 == 0;
-            let cx = if left { 1.6 + self.rng.range_f32(0.0, 1.6) } else { wc.width - 1.6 - self.rng.range_f32(0.0, 1.6) };
+            let cx =
+                if left { 1.6 + self.rng.range_f32(0.0, 1.6) } else { wc.width - 1.6 - self.rng.range_f32(0.0, 1.6) };
             let len = self.rng.range_f32(wc.wall_len_min, wc.wall_len_max);
             let tilt = self.rng.range_f32(-0.4, 0.4);
             let half = Vec2::new(tilt.sin(), tilt.cos()) * (len * 0.5);
@@ -80,7 +81,14 @@ impl World {
             let material = self.material_for_band(Self::band_at(y, cfg));
             let id = self.alloc_id();
             let style_seed = self.rng.next_u32();
-            self.walls.push(Wall { id, a: center - half, b: center + half, half_thickness: wc.wall_half_thickness, material, style_seed });
+            self.walls.push(Wall {
+                id,
+                a: center - half,
+                b: center + half,
+                half_thickness: wc.wall_half_thickness,
+                material,
+                style_seed,
+            });
             if i % 6 == 3 || i % 11 == 7 {
                 let clone = i % 11 == 7;
                 let id = self.alloc_id();

@@ -25,9 +25,7 @@ fn parse_upgrade(id: &str) -> Option<UpgradeId> {
 impl WasmGame {
     #[wasm_bindgen(constructor)]
     pub fn new(save: Option<String>, now_ms: f64, seed: u32) -> WasmGame {
-        WasmGame {
-            game: Game::new(save.as_deref(), now_ms, u64::from(seed)),
-        }
+        WasmGame { game: Game::new(save.as_deref(), now_ms, u64::from(seed)) }
     }
 
     #[wasm_bindgen(js_name = tick)]

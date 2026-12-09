@@ -239,7 +239,12 @@ impl Run {
                         PortalKind::Layers => {
                             let gained = portal.amount.min(o.max_layers.saturating_sub(o.layers));
                             o.layers += gained;
-                            events.push(GameEvent::LayersPortal { onion_id: o.id, portal_id: portal.id, gained, pos: portal.pos });
+                            events.push(GameEvent::LayersPortal {
+                                onion_id: o.id,
+                                portal_id: portal.id,
+                                gained,
+                                pos: portal.pos,
+                            });
                         }
                         PortalKind::Clone => {
                             let room = cfg.physics.max_active_onions.saturating_sub(active_total);
@@ -262,7 +267,12 @@ impl Run {
                                 spawned.push(c);
                                 active_total += 1;
                             }
-                            events.push(GameEvent::Cloned { source_id: o.id, new_ids, portal_id: portal.id, pos: portal.pos });
+                            events.push(GameEvent::Cloned {
+                                source_id: o.id,
+                                new_ids,
+                                portal_id: portal.id,
+                                pos: portal.pos,
+                            });
                         }
                     }
                 }
@@ -301,10 +311,8 @@ impl Run {
                                 dead.push((o.id, DeathCause::NoLayers, o.pos));
                             }
                         }
-                        let higher = self
-                            .safe_wall
-                            .and_then(|id| self.world.wall(id))
-                            .is_none_or(|s| wall.top() >= s.top());
+                        let higher =
+                            self.safe_wall.and_then(|id| self.world.wall(id)).is_none_or(|s| wall.top() >= s.top());
                         if higher {
                             self.safe_wall = Some(wall.id);
                         }
@@ -368,7 +376,12 @@ impl Run {
         };
         let normal = face_normal_toward(&wall, cfg.world.width * 0.5);
         let id = self.alloc_id();
-        let mut o = Onion::new(id, wall.mid() + normal * (radius + wall.half_thickness), self.setup.max_layers, self.setup.max_layers);
+        let mut o = Onion::new(
+            id,
+            wall.mid() + normal * (radius + wall.half_thickness),
+            self.setup.max_layers,
+            self.setup.max_layers,
+        );
         o.stick_to(&wall, radius);
         events.push(GameEvent::ReserveUsed { reserves_left: self.reserves, pos: o.pos });
         self.onions.push(o);
@@ -378,12 +391,7 @@ impl Run {
         let vh = self.view_height(cfg);
         let Some(leader) = self.onions.iter().map(|o| o.pos.y).reduce(f32::max) else { return };
         let mut desired = leader - vh * cfg.camera.leader_screen_frac;
-        if let Some(low) = self
-            .onions
-            .iter()
-            .filter(|o| o.state == OnionState::Stuck)
-            .map(|o| o.pos.y)
-            .reduce(f32::min)
+        if let Some(low) = self.onions.iter().filter(|o| o.state == OnionState::Stuck).map(|o| o.pos.y).reduce(f32::min)
         {
             desired = desired.min(low - cfg.camera.bottom_margin);
         }
@@ -504,7 +512,11 @@ mod tests {
 
     /// Coloca la cebolla `i` volando justo antes de chocar con `w`.
     fn aim_at(run: &mut Run, i: usize, w: &Wall, grade: Grade, cfg: &Config) {
-        let (p, n) = stick_point(w, w.mid() + Vec2::new(cfg.world.width / 2.0 - w.mid().x, 0.0).normalized(), cfg.world.onion_radius);
+        let (p, n) = stick_point(
+            w,
+            w.mid() + Vec2::new(cfg.world.width / 2.0 - w.mid().x, 0.0).normalized(),
+            cfg.world.onion_radius,
+        );
         let o = &mut run.onions[i];
         o.pos = p + n * 0.05;
         o.vel = -n * 4.0;
@@ -549,7 +561,10 @@ mod tests {
         let mut ev = Vec::new();
         assert_eq!(run.launch(plan.dir, Grade::Perfect, &cfg, &mut ev), 1);
         bot::settle(&mut run, &cfg, &mut ev, 3.0);
-        let pts: Vec<f64> = ev.iter().filter_map(|e| if let GameEvent::Impact { points, .. } = e { Some(*points) } else { None }).collect();
+        let pts: Vec<f64> = ev
+            .iter()
+            .filter_map(|e| if let GameEvent::Impact { points, .. } = e { Some(*points) } else { None })
+            .collect();
         assert_eq!(pts.len(), 1);
         assert!((pts[0] - cfg.score.base_points * 3.0 * 1.5).abs() < 1e-9);
         assert!((run.score() - pts[0]).abs() < 1e-9);
@@ -666,7 +681,10 @@ mod tests {
         run.onions.push(twin);
         let mut ev = Vec::new();
         run.step(cfg.physics.fixed_dt, &cfg, &mut ev);
-        assert!(ev.contains(&GameEvent::OnionLost { onion_id: 99, cause: DeathCause::OutOfBounds, pos: run.onions[0].pos }) || ev.iter().any(|e| matches!(e, GameEvent::OnionLost { onion_id: 99, .. })));
+        assert!(
+            ev.contains(&GameEvent::OnionLost { onion_id: 99, cause: DeathCause::OutOfBounds, pos: run.onions[0].pos })
+                || ev.iter().any(|e| matches!(e, GameEvent::OnionLost { onion_id: 99, .. }))
+        );
         assert_eq!(run.onions().len(), 1);
         assert_eq!(run.status(), RunStatus::Playing);
     }

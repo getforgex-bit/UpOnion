@@ -53,7 +53,8 @@ fn full_gesture_scores_and_credits_wallet() {
     g.pointer_up(200.0 + plan.dir.x * 100.0, 600.0 - plan.dir.y * 100.0);
     let ev = run_frames(&mut g, 180);
     assert!(ev.iter().any(|e| matches!(e, GameEvent::Launched { count: 1, grade: Grade::Perfect })));
-    let pts: f64 = ev.iter().filter_map(|e| if let GameEvent::Impact { points, .. } = e { Some(*points) } else { None }).sum();
+    let pts: f64 =
+        ev.iter().filter_map(|e| if let GameEvent::Impact { points, .. } = e { Some(*points) } else { None }).sum();
     assert!(pts > 0.0);
     assert!((g.meta().wallet.ascent_points - pts).abs() < 1e-9, "los puntos se acreditan en cada impacto");
 }
@@ -110,7 +111,13 @@ fn save_roundtrip_keeps_progress_and_offline_pays_gym() {
     // Reabrir 1 hora después: el gimnasio produjo sin conexión.
     let mut g2 = Game::new(Some(&json), 2_000_000.0 + 3_600_000.0, 9);
     let ev = g2.drain_events();
-    let gains = ev.iter().find_map(|e| if let GameEvent::OfflineGains { seconds, xp, launch_points } = e { Some((*seconds, *xp, *launch_points)) } else { None });
+    let gains = ev.iter().find_map(|e| {
+        if let GameEvent::OfflineGains { seconds, xp, launch_points } = e {
+            Some((*seconds, *xp, *launch_points))
+        } else {
+            None
+        }
+    });
     let (secs, xp, lp) = gains.expect("OfflineGains");
     assert!((secs - 3600.0).abs() < 1.0);
     assert!(xp > 0.0 && lp > 0.0);

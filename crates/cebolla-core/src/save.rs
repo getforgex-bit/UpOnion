@@ -129,11 +129,7 @@ pub fn apply_offline(save: &mut SaveData, now_ms: f64, cfg: &Config) -> Option<G
     }
     let xp = save.jump.add_offline(seconds, cfg);
     let launch_points = save.cannon.add_offline(seconds, &mut save.wallet, cfg);
-    if xp > 0.0 || launch_points > 0.0 {
-        Some(GameEvent::OfflineGains { seconds, xp, launch_points })
-    } else {
-        None
-    }
+    if xp > 0.0 || launch_points > 0.0 { Some(GameEvent::OfflineGains { seconds, xp, launch_points }) } else { None }
 }
 
 #[cfg(test)]

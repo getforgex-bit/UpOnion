@@ -35,7 +35,10 @@ pub fn best_launch(run: &Run, cfg: &Config, samples: u32, grade: Grade) -> Optio
         }
         let dt = cfg.physics.fixed_dt;
         let mut t = 0.0;
-        while t < 2.5 && sim.onions().iter().any(|o| o.state == OnionState::Flying) && sim.status() == RunStatus::Playing {
+        while t < 2.5
+            && sim.onions().iter().any(|o| o.state == OnionState::Flying)
+            && sim.status() == RunStatus::Playing
+        {
             sim.step(dt, cfg, &mut ev);
             t += dt;
         }

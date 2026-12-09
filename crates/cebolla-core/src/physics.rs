@@ -53,14 +53,7 @@ pub fn step_flight(pos: Vec2, vel: Vec2, p: &FlightParams, dt: f32) -> (Vec2, Ve
 
 /// Simula una trayectoria desde `pos` con dirección `dir` (unitaria) y llama a `visit`
 /// en cada paso con (pos, vel). Se detiene cuando `visit` devuelve false o tras `max_t` s.
-pub fn trace(
-    pos: Vec2,
-    dir: Vec2,
-    p: &FlightParams,
-    dt: f32,
-    max_t: f32,
-    mut visit: impl FnMut(Vec2, Vec2) -> bool,
-) {
+pub fn trace(pos: Vec2, dir: Vec2, p: &FlightParams, dt: f32, max_t: f32, mut visit: impl FnMut(Vec2, Vec2) -> bool) {
     let mut x = pos;
     let mut v = dir.normalized() * p.launch_speed;
     let mut t = 0.0;

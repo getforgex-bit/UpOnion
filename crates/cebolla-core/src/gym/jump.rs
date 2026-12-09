@@ -158,8 +158,7 @@ impl JumpMachine {
                 if (self.circles.len() as u32) < cfg.jump.max_circles {
                     self.spawn_circle(cfg);
                 }
-                self.circle_timer =
-                    self.rng.range_f32(cfg.jump.circle_spawn_min_s, cfg.jump.circle_spawn_max_s);
+                self.circle_timer = self.rng.range_f32(cfg.jump.circle_spawn_min_s, cfg.jump.circle_spawn_max_s);
             }
         }
         self.check_ready(cfg, events);
@@ -168,8 +167,7 @@ impl JumpMachine {
     fn spawn_circle(&mut self, cfg: &Config) {
         let x = self.rng.range_f32(0.1, 0.9);
         let y = self.rng.range_f32(0.1, 0.9);
-        let kind =
-            if self.rng.chance(cfg.jump.golden_chance) { CircleKind::Golden } else { CircleKind::Normal };
+        let kind = if self.rng.chance(cfg.jump.golden_chance) { CircleKind::Golden } else { CircleKind::Normal };
         let id = self.next_circle_id;
         self.next_circle_id = self.next_circle_id.wrapping_add(1);
         self.circles.push(Circle { id, x, y, age: 0.0, kind });
