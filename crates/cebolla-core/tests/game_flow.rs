@@ -141,3 +141,18 @@ fn gym_produces_while_climbing() {
     assert!(g.meta().wallet.launch_points - lp0 >= 3.0 * cfg.cannon.points_per_shot + cfg.cannon.start_reward - 1e-9);
     assert!(g.meta().jump.xp > 0.0 || g.meta().jump.level > 0);
 }
+
+#[test]
+fn non_finite_inputs_never_corrupt_the_save() {
+    let mut g = Game::new(None, f64::INFINITY, 2);
+    g.tick(f64::NAN);
+    g.tick(f64::INFINITY);
+    g.set_viewport(f32::NAN, 100.0);
+    g.pointer_down(f32::NAN, 0.0);
+    g.pointer_up(f32::NAN, f32::NAN);
+    run_frames(&mut g, 400);
+    let json = g.save_json(f64::NAN);
+    assert!(!json.contains("null"), "un null en el guardado indica NaN/inf: {json}");
+    let g2 = Game::new(Some(&json), 0.0, 2);
+    assert_eq!(g2.meta().wallet.launch_points, g.meta().wallet.launch_points);
+}

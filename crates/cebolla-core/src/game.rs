@@ -42,6 +42,8 @@ impl Game {
     }
 
     pub fn with_config(cfg: Config, save_json: Option<&str>, now_ms: f64, seed: u64) -> Self {
+        // Entradas no finitas (NaN/inf) nunca deben llegar al estado persistente.
+        let now_ms = if now_ms.is_finite() { now_ms } else { 0.0 };
         let mut events = Vec::new();
         let meta = match save_json.map(SaveData::from_json) {
             Some(Ok(mut data)) => {
@@ -72,6 +74,9 @@ impl Game {
 
     /// Avanza la simulación `dt_ms` (se trocea en pasos fijos; máx. 250 ms por llamada).
     pub fn tick(&mut self, dt_ms: f64) {
+        if !dt_ms.is_finite() {
+            return;
+        }
         let fixed = self.cfg.physics.fixed_dt as f64;
         self.accumulator += (dt_ms / 1000.0).clamp(0.0, 0.25);
         while self.accumulator >= fixed {
@@ -240,7 +245,7 @@ impl Game {
     // ---- Salida ----
 
     pub fn save_json(&mut self, now_ms: f64) -> String {
-        if now_ms >= self.meta.last_seen_ms {
+        if now_ms.is_finite() && now_ms >= self.meta.last_seen_ms {
             self.meta.last_seen_ms = now_ms;
         }
         self.meta.to_json()
