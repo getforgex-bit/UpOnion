@@ -1,3 +1,4 @@
+import onionPortrait from "./onion-portrait.svg?url";
 import type { UpgradeId } from "../core/types";
 
 const symbols = {
@@ -37,16 +38,7 @@ export const upgrades: Record<UpgradeId, { title: string; icon: SymbolName; meas
   Resistance: { title: "Resistencia", icon: "shield", measure: "Efecto", description: "Reduce la probabilidad de perder capas. La zona perfecta conserva su tamaño." },
 };
 
-const onionArt = `<svg viewBox="0 0 200 174" class="notebook-onion-art" fill="none" aria-hidden="true">
-  <path d="M8 143c42-6 137-7 184 0m-167 9c38-5 111-5 150 0" stroke="currentColor" opacity=".35" stroke-linecap="round"/>
-  <path d="M100 16c9 19 17 21 36 34 29 20 45 53 31 80-10 20-40 27-69 27-36 0-62-10-68-36-7-31 15-56 36-72 13-10 23-18 34-33Z" fill="var(--onion-light)" stroke="currentColor" stroke-width="2"/>
-  <path d="M100 30c10 19 53 32 59 66 8 34-21 51-60 51-40 0-67-17-60-45 6-33 45-51 61-72Z" fill="var(--onion-core)" stroke="currentColor" stroke-width="1.8"/>
-  <path d="M100 45c10 18 48 31 47 63 0 22-23 30-47 30-25 0-50-9-49-32 1-28 33-44 49-61Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/>
-  <path d="M100 62c11 13 36 28 34 47-1 14-16 21-34 21-16 0-35-8-35-21 0-20 23-36 35-47Z" fill="var(--onion-core)" stroke="currentColor" stroke-width="1.7"/>
-  <path d="M100 80c7 10 21 20 19 30-1 8-10 12-19 12-10 0-21-5-21-13 1-11 14-24 21-29Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.7"/>
-  <path d="M100 97c7 5 10 18 0 18-10 0-9-10 0-18Z" fill="var(--onion)" stroke="currentColor" stroke-width="1.5"/>
-  <path d="M95 16 94 6m8 9 4-11m-19 150-9 10m18-7-4 13m13-14 6 13m4-14 8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-</svg>`;
+const onionArt = `<img src="${onionPortrait}" class="notebook-onion-art" alt="" draggable="false">`;
 
 const button = (action: string, content: string, style = "") =>
   `<button type="button" data-action="${action}" class="notebook-button ${style}">${content}</button>`;
