@@ -1,6 +1,7 @@
 import { paperTile, type Paper } from "../../assets/world/materials";
 import type { MaterialView } from "../core/types";
 import { randomFor } from "./canvas";
+import { createSheetPainter } from "./sheet-art";
 
 const modulo = (value: number, period: number) => (value % period + period) % period;
 
@@ -12,7 +13,7 @@ function edgeOffsets(seed: number) {
 export function createPaperPainter(ctx: CanvasRenderingContext2D) {
   const textures = new Map<Paper, OffscreenCanvas | HTMLCanvasElement | ImageBitmap>();
   let ratio = 1, w = 0, h = 0;
-  let margin = new Path2D();
+  const sheet = createSheetPainter(ctx);
   let band = -1;
   let offsets = edgeOffsets(0);
 
@@ -64,16 +65,7 @@ export function createPaperPainter(ctx: CanvasRenderingContext2D) {
       w = width;
       h = height;
       ratio = dpr;
-      margin = new Path2D();
-      for (const x of [12, w - 12]) {
-        margin.moveTo(x, 0);
-        margin.lineTo(x, h);
-        for (let y = 24; y < h; y += 28) {
-          const direction = x < w / 2 ? 1 : -1;
-          margin.moveTo(x, y + .5);
-          margin.lineTo(x + direction * (y % 3 ? 4 : 7), y);
-        }
-      }
+      sheet.clear();
     },
     draw(material: MaterialView | undefined, scrollX: number, scrollY: number, changed: number) {
       if (!material) {
@@ -83,6 +75,7 @@ export function createPaperPainter(ctx: CanvasRenderingContext2D) {
       const { current, next, progress } = material;
       const preview = Math.max(0, Math.min(1, (progress - .60) / .40));
       fill(current, scrollX, scrollY);
+      sheet.draw(current, material.band, w, h);
       if (band !== material.band) {
         band = material.band;
         offsets = edgeOffsets(band);
@@ -96,6 +89,7 @@ export function createPaperPainter(ctx: CanvasRenderingContext2D) {
         ctx.closePath();
         ctx.clip();
         fill(next, scrollX, scrollY);
+        sheet.draw(next, material.band + 1, w, h);
         ctx.restore();
         drawEdge(y);
         ctx.lineWidth = 6;
@@ -110,9 +104,6 @@ export function createPaperPainter(ctx: CanvasRenderingContext2D) {
         ctx.strokeStyle = `rgba(255,248,225,${changed * .7})`;
         ctx.stroke();
       }
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(103,72,53,.22)";
-      ctx.stroke(margin);
     },
   };
 }

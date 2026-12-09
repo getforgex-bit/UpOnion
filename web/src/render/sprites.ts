@@ -48,7 +48,11 @@ function onionOutline(ctx: DrawingContext, radius: number, sway: number) {
 
 function sketchRing(ctx: DrawingContext, radius: number, wobble: number, ink: string, fill: string, line: number, random: () => number) {
   onionOutline(ctx, radius, wobble);
-  ctx.fillStyle = fill;
+  const wash = ctx.createLinearGradient(-.72 * radius, -.68 * radius, .80 * radius, .81 * radius);
+  wash.addColorStop(0, "#ffe8ce");
+  wash.addColorStop(.42, fill);
+  wash.addColorStop(1, fill);
+  ctx.fillStyle = wash;
   ctx.fill();
   ctx.strokeStyle = ink;
   ctx.lineWidth = line;
@@ -153,13 +157,33 @@ function onionFace() {
     ctx.fillStyle = "#fff7e7";
     ctx.fill();
   }
+  ctx.fillStyle = "rgba(182,85,99,.27)";
+  ctx.beginPath();
+  ctx.ellipse(-.235, .130, .049, .022, .1, 0, Math.PI * 2);
+  ctx.ellipse(.220, .112, .050, .022, -.1, 0, Math.PI * 2);
+  ctx.fill();
   ctx.strokeStyle = "#8e494e";
-  ctx.lineWidth = .029;
+  ctx.lineWidth = .033;
   ctx.beginPath();
   ctx.moveTo(-.063, .182);
   ctx.quadraticCurveTo(.007, .247, .082, .164);
   ctx.stroke();
   return face;
+}
+
+function onionPose(onion: OnionView, map: ScreenMap) {
+  const position = map.toScreen(onion.pos);
+  const bodyRadius = Math.min(36, Math.max(23, map.scale * onion.radius * 1.55));
+  const collisionRadius = map.scale * onion.radius;
+  const layerFraction = onion.layers / Math.max(1, onion.layers, onion.maxLayers);
+  const silhouetteRadius = bodyRadius * (.52 + .48 * layerFraction);
+  const lift = onion.state === "Stuck" ? Math.max(0, silhouetteRadius - collisionRadius) : 0;
+  return {
+    x: position.x + onion.normal.x * lift,
+    y: position.y - onion.normal.y * lift,
+    bodyRadius,
+    silhouetteRadius,
+  };
 }
 
 export function createOnionPainter() {
@@ -168,9 +192,8 @@ export function createOnionPainter() {
   return {
     clear: () => cache.clear(),
     draw(ctx: CanvasRenderingContext2D, onion: OnionView, identity: number, map: ScreenMap, ratio: number, reduced: boolean) {
-      const { x, y } = map.toScreen(onion.pos);
-      const radius = map.scale * onion.radius;
-      const size = Math.round(Math.max(8, radius * 2.5) / 4) * 4;
+      const { x, y, bodyRadius } = onionPose(onion, map);
+      const size = Math.round(bodyRadius * 2.5 / 4) * 4;
       const key = `${onion.layers}/${onion.maxLayers}/${identity}/${size}`;
       const image = cache.get(key) ?? cacheEntry(cache, key, onionSprite(size, ratio, onion.layers, onion.maxLayers, identity), 128);
       const direction = onion.state === "Stuck" ? onion.normal : onion.vel;
@@ -181,7 +204,7 @@ export function createOnionPainter() {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
-      const half = radius * 1.25;
+      const half = bodyRadius * 1.25;
       ctx.drawImage(image, -half, -half, half * 2, half * 2);
       ctx.restore();
       // La cara se mantiene derecha cuando el bulbo gira con la pared o el vuelo.
@@ -255,7 +278,7 @@ export function createWallPainter() {
 
 export function drawPortal(ctx: CanvasRenderingContext2D, portal: PortalView, map: ScreenMap, stickers: ReturnType<typeof loadStickers>) {
   const p = map.toScreen(portal.pos);
-  const r = Math.max(14, portal.radius * map.scale);
+  const r = Math.min(38, Math.max(26, portal.radius * map.scale * 1.48));
   const clone = portal.kind === "Clone";
   drawSticker(ctx, clone ? stickers.clone : stickers.layers, p.x - r, p.y - r, r * 2, r * 2);
   ctx.fillStyle = clone ? "#344521" : "#622b5c";
@@ -267,19 +290,19 @@ export function drawPortal(ctx: CanvasRenderingContext2D, portal: PortalView, ma
 
 export function drawCannon(ctx: CanvasRenderingContext2D, map: ScreenMap, worldWidth: number, image: HTMLImageElement) {
   const p = map.toScreen({ x: worldWidth / 2, y: 0 });
-  const width = map.scale * 2.65;
+  const width = Math.min(202, Math.max(114, map.scale * 3.23));
   const height = width * 124 / 152;
   drawSticker(ctx, image, p.x - width / 2, p.y - height, width, height);
   return p.y - height * .77;
 }
 
 export function drawAim(ctx: CanvasRenderingContext2D, onion: OnionView, map: ScreenMap, aim: NonNullable<RunView["aim"]>, color: string) {
-  const p = map.toScreen(onion.pos);
+  const pose = onionPose(onion, map);
   const x = aim.dir.x, y = -aim.dir.y;
-  const start = map.scale * onion.radius + 6;
+  const start = pose.silhouetteRadius + 6;
   const end = start + Math.min(70, map.scale * 1.6);
   ctx.save();
-  ctx.translate(p.x, p.y);
+  ctx.translate(pose.x, pose.y);
   ctx.rotate(Math.atan2(y, x));
   ctx.lineCap = "round";
   ctx.lineWidth = 3.8;

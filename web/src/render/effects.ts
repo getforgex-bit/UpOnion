@@ -49,7 +49,7 @@ function drawMark(ctx: CanvasRenderingContext2D, mark: Mark, map: ScreenMap, red
   ctx.lineJoin = "round";
   if (mark.kind === "peel") {
     const sign = mark.stamp % 2 ? -1 : 1;
-    const radius = Math.min(17, map.scale * .34);
+    const radius = Math.min(29, Math.max(21, map.scale * .52));
     ctx.save();
     ctx.translate(p.x + sign * (radius + 35 * drift), p.y - 5 + 34 * drift * drift);
     ctx.rotate(sign * (.22 + drift * 1.8));
@@ -75,7 +75,7 @@ function drawMark(ctx: CanvasRenderingContext2D, mark: Mark, map: ScreenMap, red
     ctx.stroke();
   }
   const x = p.x + (mark.stamp % 3 - 1) * 6;
-  const y = p.y - 20 - drift * 23;
+  const y = p.y - 31 - drift * 23;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = mark.kind === "caption" ? "bold 15px Georgia, serif" : "700 12px system-ui, sans-serif";
