@@ -1,4 +1,4 @@
-import { paperTile, tileSize, type Paper } from "../../assets/world/materials";
+import { paperTile, type Paper } from "../../assets/world/materials";
 import type { MaterialView } from "../core/types";
 import { randomFor } from "./canvas";
 
@@ -10,26 +10,36 @@ function edgeOffsets(seed: number) {
 }
 
 export function createPaperPainter(ctx: CanvasRenderingContext2D) {
-  const patterns = new Map<Paper, CanvasPattern>();
+  const textures = new Map<Paper, OffscreenCanvas | HTMLCanvasElement | ImageBitmap>();
   let ratio = 1, w = 0, h = 0;
   let margin = new Path2D();
   let band = -1;
   let offsets = edgeOffsets(0);
 
   function fill(paper: Paper, scrollX: number, scrollY: number) {
-    let pattern = patterns.get(paper);
-    if (!pattern) {
-      const tile = paperTile(paper, ratio);
-      pattern = ctx.createPattern(tile, "repeat")!;
-      pattern.setTransform(new DOMMatrix().scale(tileSize / tile.width));
-      patterns.set(paper, pattern);
+    let tile = textures.get(paper);
+    if (!tile) {
+      const surface = paperTile(paper, ratio);
+      tile = "transferToImageBitmap" in surface ? surface.transferToImageBitmap() : surface;
+      if (textures.size === 4) {
+        const oldest = textures.entries().next();
+        if (!oldest.done) {
+          const [material, texture] = oldest.value;
+          if ("close" in texture) texture.close();
+          textures.delete(material);
+        }
+      }
+      textures.set(paper, tile);
     }
-    const x = modulo(scrollX, tileSize);
-    const y = modulo(scrollY, tileSize);
+    const size = tile.width;
+    const x = -modulo(-Math.round(scrollX * ratio), size);
+    const y = -modulo(-Math.round(scrollY * ratio), size);
+    // Copiar texturas alineadas al píxel evita remuestrear la hoja con cada movimiento de cámara.
     ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = pattern;
-    ctx.fillRect(-x, -y, w, h);
+    ctx.resetTransform();
+    for (let top = y; top < ctx.canvas.height; top += size) {
+      for (let left = x; left < ctx.canvas.width; left += size) ctx.drawImage(tile, left, top);
+    }
     ctx.restore();
   }
 
@@ -45,7 +55,12 @@ export function createPaperPainter(ctx: CanvasRenderingContext2D) {
 
   return {
     resize(width: number, height: number, dpr: number) {
-      if (dpr !== ratio) patterns.clear();
+      if (dpr !== ratio) {
+        for (const texture of textures.values()) {
+          if ("close" in texture) texture.close();
+        }
+        textures.clear();
+      }
       w = width;
       h = height;
       ratio = dpr;
