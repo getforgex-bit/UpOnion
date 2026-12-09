@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/cebolla-core"]
+members = ["crates/cebolla-core", "crates/cebolla-sim"]
 
 [workspace.package]
 edition = "2024"

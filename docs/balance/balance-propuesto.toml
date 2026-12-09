@@ -1,0 +1,125 @@
+# PROPUESTA de balance generada con cebolla-sim (NO es assets/balance.toml).
+# Copia completa con los cambios recomendados; evaluar con:
+#   cargo run --release -p cebolla-sim -- --days 30 --balance docs/balance/balance-propuesto.toml --out /tmp/x.md
+
+# Proyecto Cebolla — parámetros de balance (GDD v0.1).
+#
+# Todo valor marcado "SUPUESTO" NO está cerrado en el GDD: es un punto de partida
+# para playtest y para el simulador (cebolla-sim). Unidades: 1 u = 1 m, tiempos en s.
+# El core embebe este fichero en compilación (include_str!), así que cambiarlo
+# requiere recompilar. Orden de categorías de precisión en los arrays:
+# [perfecto, excelente, bueno, deficiente].
+
+[world]
+width = 10.0                 # ancho jugable visible (SUPUESTO)
+onion_radius = 0.35
+wall_half_thickness = 0.12
+first_wall_y = 3.0
+material_band_height = 250.0 # altura de cada material (SUPUESTO; GDD: pendiente)
+wall_len_min = 1.4
+wall_len_max = 3.0
+wall_tilt_max_deg = 25.0     # inclinación respecto a la vertical
+step_y_min = 1.6             # separación vertical entre paredes consecutivas
+step_y_max = 3.6
+edge_margin = 0.6            # distancia mínima de una pared al borde del mundo
+portal_radius = 0.45
+portal_layers_chance = 0.08  # por tramo entre paredes (SUPUESTO)
+portal_clone_chance = 0.04   # (SUPUESTO)
+layers_portal_amount = 1
+clone_portal_factor = 2
+reach_safety = 0.85          # la generación exige alcanzabilidad con el 85 % de la capacidad base
+
+[physics]
+fixed_dt = 0.016666668       # 60 Hz
+gravity = 22.0
+launch_speed = 13.0          # rapidez de salida base (Potencia la multiplica)
+drag_x = 0.35                # arrastre horizontal base 1/s (Alcance lo reduce)
+max_fall_speed = 30.0
+min_swipe_px = 24.0          # deslizamiento mínimo para lanzar (px CSS)
+kill_margin = 1.0            # margen bajo la cámara antes de perder la cebolla
+side_margin = 1.0            # margen lateral fuera del mundo
+clone_spread_deg = 8.0       # separación angular entre original y clon
+max_active_onions = 32       # tope de clones simultáneos (rendimiento móvil, SUPUESTO)
+start_flight_time = 0.9      # duración del vuelo del cañón de inicio
+
+[camera]
+leader_screen_frac = 0.62    # altura en pantalla de la cebolla más alta (0 abajo, 1 arriba)
+bottom_margin = 1.4          # margen bajo la cebolla adherida más baja
+smoothing = 6.0              # 1/s, suavizado exponencial
+default_aspect = 0.5         # ancho/alto si el frontend aún no informó del viewport
+
+[timing]
+period_s = 1.2               # ciclo completo izquierda→derecha→izquierda (SUPUESTO)
+perfect = 0.05               # semianchos de zona respecto al centro de la barra [0..1]
+excellent = 0.15
+good = 0.30
+points_mult = [3.0, 2.0, 1.0, 0.5]     # GDD: ejemplo de referencia
+keep_layer_chance = [1.0, 0.9, 0.6, 0.3]
+
+[score]
+base_points = 10.0
+combo_enabled = false        # GDD: combo de perfectos sujeto a pruebas
+combo_step = 0.1             # +10 % por perfecto encadenado
+combo_max = 2.0
+
+[onion]
+start_layers = 4             # SUPUESTO
+layer_cost_base = 50.0       # coste de la capa k-ésima de la etapa: base * growth^k
+layer_cost_growth = 1.5
+stage_cap_base = 16          # límite de capas en la etapa 0 (SUPUESTO)
+stage_cap_step = 5           # +5 de límite por renacimiento de cebollas
+start_reserves = 1           # SUPUESTO
+reserves_per_rebirth = 1
+
+[jump]
+interval_s = 1.0
+base_xp_per_jump = 1.0
+xp_level_base = 5.0          # XP para pasar del nivel L: base * (L + 1)^exp (SUPUESTO)
+xp_level_exp = 1.5
+multiplier_base = 1.004       # M = base^N (GDD)
+level_cap_base = 100         # GDD: ejemplo 100 -> 200
+level_cap_step = 100
+rebirth_xp_factor = 1.5      # GDD: ejemplo doble experiencia por salto
+circle_spawn_min_s = 2.0
+circle_spawn_max_s = 4.5
+circle_life_s = 2.5
+circle_xp_mult = 12.0         # un círculo da base_xp * mult (SUPUESTO)
+golden_chance = 0.1
+golden_xp_mult = 40.0
+max_circles = 3
+
+[cannon]
+interval_s = 3.0
+points_per_shot = 1.0
+start_reward = 3.0           # menor que la producción del gimnasio (GDD)
+
+[offline]
+max_hours = 4.0              # SUPUESTO (GDD: periodo limitado por definir)
+
+# Tienda de lanzamiento: coste nivel L = base_cost * growth^L
+[shop.power]                 # +per_level de rapidez de salida
+base_cost = 10.0
+growth = 1.35
+per_level = 0.04
+max_level = 50
+
+[shop.reach]                 # -per_level de arrastre horizontal (multiplicativo, mínimo 0.1)
+base_cost = 10.0
+growth = 1.35
+per_level = 0.04
+max_level = 25
+
+[shop.start_impulse]         # +per_level metros de altura del cañón de inicio
+base_cost = 8.0
+growth = 1.3
+per_level = 6.0
+max_level = 100
+
+[shop.resistance]            # -per_level de probabilidad de perder capa (no toca la zona perfecta)
+base_cost = 15.0
+growth = 1.4
+per_level = 0.02
+max_level = 30
+
+[start]
+base_height = 4.0            # altura del cañón de inicio sin mejoras
