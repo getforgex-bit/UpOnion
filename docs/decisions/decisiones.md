@@ -34,3 +34,9 @@ Formato: **ID — decisión** · motivo · estado. "Supuesto" = no cerrado en el
   `null`/`undefined` y es suficiente para ≤32 cebollas. *Vigente.*
 - **D-17 — Codex vía puente humano**: prompts en `docs/codex/prompts/`, entregas en ramas `codex/*`,
   revisión Haiku + integración Claude. *Aprobado por el usuario.*
+- **D-18 — Despegar a través de la propia pared.** Si el gesto apunta hacia la pared a la que está
+  adherida, la cebolla la atraviesa al despegar (se ignora esa pared hasta separarse). Reflejar el tiro
+  dejaba cebollas atrapadas en la cara exterior de paredes junto al borde. Coherente con "deslizar hacia
+  el destino" (GDD §02). *Supuesto; revisar en playtest (Codex puede añadir un efecto de "voltereta").*
+- **D-19 — Entradas no finitas** (NaN/inf en tiempo, reloj o puntero) se ignoran en la fachada `Game`
+  para que nunca lleguen al guardado. *Vigente.*
