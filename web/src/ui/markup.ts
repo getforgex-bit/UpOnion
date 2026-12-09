@@ -167,7 +167,13 @@ export const uiMarkup = `
         <div><span>Multip.</span><strong data-value="run-mult"></strong></div>
         <button class="notebook-icon-button" type="button" aria-label="Opciones del ascenso" data-action="abandon">${icon("menu")}</button>
       </div>
-      <div class="notebook-hud-material"><span data-value="run-material"></span></div>
+      <div class="notebook-hud-material">
+        <div class="notebook-stage-chip">
+          <strong data-value="run-stage"></strong>
+          <span data-value="run-material"></span>
+          <div data-view="run-stage-meter" role="progressbar" aria-label="Progreso del nivel" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </div>
     </header>
     <div class="notebook-hud-footer">
       <div class="notebook-hud-counts">

@@ -234,7 +234,10 @@ export const createUI: CreateUI = ({ core, root, saveNow, setWorldVisible }) => 
     write("run-active", amount(run.activeCount));
     write("run-reserves", amount(run.reserves));
     write("run-layers", leader ? `${leader.layers}/${leader.maxLayers}` : "—");
-    write("run-material", materials[run.material.current]);
+    const { current, band, progress } = run.material;
+    write("run-stage", `Nivel ${amount(band + 1)}`);
+    write("run-material", materials[current]);
+    setMeter(view("run-stage-meter"), Math.floor(progress * 100), 100);
     const starting = run.status === "StartCannon";
     setVisible(view("starting"), starting);
     setVisible(view("timing"), !starting);
