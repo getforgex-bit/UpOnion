@@ -1,0 +1,29 @@
+// Re-exporta los tipos generados desde Rust (ts-rs). NO editar generated/ a mano:
+// regenerar con `cargo test -p cebolla-core --features ts` desde la raíz.
+export type { AimView } from "./generated/AimView";
+export type { CameraView } from "./generated/CameraView";
+export type { CannonView } from "./generated/CannonView";
+export type { CircleKind } from "./generated/CircleKind";
+export type { CircleView } from "./generated/CircleView";
+export type { DeathCause } from "./generated/DeathCause";
+export type { GameEvent } from "./generated/GameEvent";
+export type { Grade } from "./generated/Grade";
+export type { JumpView } from "./generated/JumpView";
+export type { MaterialId } from "./generated/MaterialId";
+export type { MaterialView } from "./generated/MaterialView";
+export type { OnionProgressView } from "./generated/OnionProgressView";
+export type { OnionState } from "./generated/OnionState";
+export type { OnionView } from "./generated/OnionView";
+export type { PortalKind } from "./generated/PortalKind";
+export type { PortalView } from "./generated/PortalView";
+export type { RunStatus } from "./generated/RunStatus";
+export type { RunView } from "./generated/RunView";
+export type { SettingsView } from "./generated/SettingsView";
+export type { ShopItemView } from "./generated/ShopItemView";
+export type { Snapshot } from "./generated/Snapshot";
+export type { StatsView } from "./generated/StatsView";
+export type { TimingView } from "./generated/TimingView";
+export type { UpgradeId } from "./generated/UpgradeId";
+export type { Vec2 } from "./generated/Vec2";
+export type { WallView } from "./generated/WallView";
+export type { WalletView } from "./generated/WalletView";

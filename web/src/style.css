@@ -1,0 +1,15 @@
+/* Estilos base y de depuración. Codex define el design system en src/ui y web/assets. */
+html, body { margin: 0; height: 100%; background: #f7f2e7; overflow: hidden; overscroll-behavior: none; }
+body { font-family: system-ui, sans-serif; color: #2f2a26; -webkit-user-select: none; user-select: none; }
+#app { position: fixed; inset: 0; }
+#world { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+#ui { position: absolute; inset: 0; pointer-events: none; }
+#ui button, #ui [data-interactive] { pointer-events: auto; }
+.dbg-top, .dbg-run { display: flex; gap: 12px; padding: 6px 10px; font-size: 13px; background: #f7f2e7cc; }
+.dbg-bar { position: absolute; left: 10%; right: 10%; bottom: 96px; height: 14px; background: #c99a96; border-radius: 4px; }
+.dbg-bar .z { position: absolute; top: 0; bottom: 0; }
+.dbg-bar .g { background: #e0cfa0; } .dbg-bar .e { background: #c9c27a; } .dbg-bar .p { background: #6b7a4b; }
+.dbg-bar .ind { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; }
+.dbg-panel { position: absolute; left: 8px; right: 8px; bottom: 44px; font-size: 13px; background: #f7f2e7ee; padding: 6px; border-radius: 6px; pointer-events: auto; }
+.dbg-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; }
+.dbg-nav button { flex: 1; padding: 10px 0; }

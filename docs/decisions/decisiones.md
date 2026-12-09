@@ -1,0 +1,36 @@
+# Registro de decisiones (ADR ligero)
+
+Formato: **ID — decisión** · motivo · estado. "Supuesto" = no cerrado en el GDD, revisable con playtest.
+
+- **D-01 — Rust→WASM + web (Vite/TS) + PWA offline.** Iteración más rápida, verificable con
+  navegador headless, instalable en móvil sin tiendas; Capacitor después si se publica. *Aprobado por el usuario.*
+- **D-02 — Simulación determinista a paso fijo (60 Hz) en el core; la cámara vive en el core.**
+  La regla "caer fuera del mapa" depende de la cámara, así que debe ser lógica y testeable. *Vigente.*
+- **D-03 — Potencia vs alcance.** Potencia = rapidez de salida (sube altura y distancia).
+  Alcance = menos arrastre horizontal (más distancia sin más altura). *Supuesto.*
+- **D-04 — Gesto.** Precisión en `pointerDown`; dirección = deslizamiento; lanzamiento en `pointerUp`
+  de **todas** las cebollas adheridas. *Según GDD §02.*
+- **D-05 — Regla de muerte.** Con 0 capas el núcleo queda expuesto; perder otra capa = se pierde la
+  cebolla. También se pierde al caer bajo la cámara o salir por un lateral. *Supuesto.*
+- **D-06 — Impacto válido** = contacto con una pared distinta de la última. Rebotar contra la propia
+  pared re-adhiere sin puntos ni tirada de capa. *Supuesto.*
+- **D-07 — Clones** copian capas actuales; inmunidad por portal (un clon no se re-clona en el mismo
+  portal); tope 32 activas. Los clones nunca pasan a reservas. *Supuesto + GDD §03.*
+- **D-08 — Exponente N del multiplicador persiste** entre renacimientos de la máquina de saltos;
+  se reinicia el nivel, sube el límite y se duplica la XP por salto. *Supuesto (GDD: "permanente").*
+- **D-09 — Curva de XP polinómica** `5·(L+1)^1.5` en lugar de exponencial: con `1.15^L` el nivel 100
+  exigía años de juego. *Supuesto; afinar con cebolla-sim.*
+- **D-10 — Excedente de XP se conserva**; cada "Mejorar" consume un nivel. En el límite de nivel la XP
+  se topa. *Supuesto.*
+- **D-11 — Puntos de ascenso se acreditan en cada impacto** (no al final), así abandonar no pierde lo
+  ganado. La partida en curso no se guarda (al recargar se pierde la partida, no los puntos). *Supuesto.*
+- **D-12 — Recompensa del cañón de inicio al tocar la primera pared**, una vez por partida
+  (protección contra reinicios, GDD §06). *Según propuesta del GDD.*
+- **D-13 — Offline:** tope 8 h; si el reloj retrocede no se acredita nada y se reajusta la referencia. *Supuesto.*
+- **D-14 — Generación**: alcanzable con el 85 % de la capacidad **base** (sin mejoras): las mejoras
+  hacen el ascenso más cómodo, nunca imposible sin ellas. *Supuesto.*
+- **D-15 — Canvas 2D** con sprites pre-renderizados (sin PixiJS). *Vigente; revisar si el rendimiento lo exige.*
+- **D-16 — Snapshot como JSON** por frame (serde_json → `JSON.parse`): evita discrepancias
+  `null`/`undefined` y es suficiente para ≤32 cebollas. *Vigente.*
+- **D-17 — Codex vía puente humano**: prompts en `docs/codex/prompts/`, entregas en ramas `codex/*`,
+  revisión Haiku + integración Claude. *Aprobado por el usuario.*

@@ -1,0 +1,20 @@
+/* Tokens SEMILLA (GDD v0.1). Dueño: Codex CX-01. La UI (CX-02) solo usa las variables. */
+:root {
+  --paper: #f8f4ea;
+  --paper-shade: #efe6da;
+  --ink: #2f2a26;
+  --ink-soft: #6e5f52;
+  --onion-deep: #7a4b78;
+  --onion: #9b5a97;
+  --onion-light: #c48bbf;
+  --onion-core: #e7c6e4;
+  --olive: #6b7a4b;
+  --sand: #e0cfa0;
+  --rose: #c99a96;
+  --grade-perfect: #6b7a4b;
+  --grade-excellent: #a3a85a;
+  --grade-good: #e0cfa0;
+  --grade-poor: #c99a96;
+  --radius: 10px;
+  --tap-min: 44px;
+}

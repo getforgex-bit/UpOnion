@@ -1,0 +1,17 @@
+[package]
+name = "cebolla-core"
+description = "Lógica pura y determinista de Proyecto Cebolla (sin dependencias de plataforma)."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Genera los tipos TypeScript del contrato en web/src/core/generated
+ts = ["dep:ts-rs"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+ts-rs = { workspace = true, optional = true }
