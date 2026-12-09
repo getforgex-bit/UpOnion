@@ -18,3 +18,6 @@ ts-rs = "12"
 opt-level = "s"
 lto = true
 codegen-units = 1
+
+[profile.test]
+opt-level = 2
