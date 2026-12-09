@@ -9,7 +9,7 @@ interface SheetDesign {
 }
 
 const designs: Record<MaterialId, SheetDesign> = {
-  ToiletPaper: { ink: "#95715c", pigment: "#fff3da", edge: "stitch",
+  ToiletPaper: { ink: "#735746", pigment: "#bf9565", edge: "stitch",
     motif: "M4 28Q1 22 9 19Q5 11 16 11Q17 2 27 6Q33 6 35 14Q44 12 46 20Q49 29 38 30Z M9 24q9 1 11-5m5 6 4-4m4 3 6-2" },
   WhitePaper: { ink: "#7a705a", pigment: "#fff9e6", edge: "torn",
     motif: "M10 43Q18 23 38 7M22 23Q10 23 11 10Q22 11 22 23ZM27 18Q27 5 37 4Q38 13 27 18ZM18 31Q27 20 39 24Q34 33 18 31Z" },
@@ -41,12 +41,14 @@ interface SheetArt {
   wash: Path2D;
   edge: Path2D;
   markings: Path2D;
+  fibres: Path2D;
 }
 
 function makeArt(width: number, height: number, design: SheetDesign, band: number): SheetArt {
   const wash = new Path2D();
   const edge = new Path2D();
   const markings = new Path2D();
+  const fibres = new Path2D();
   const motif = new Path2D(design.motif);
   const random = randomFor(4102 + band * 281);
   const scale = Math.max(.56, Math.min(width / 480, 1.18));
@@ -78,6 +80,11 @@ function makeArt(width: number, height: number, design: SheetDesign, band: numbe
           break;
       }
     }
+    for (let y = 4; y < height; y += 3 + random() * 8) {
+      const x = fromEdge((7 + random() * 15) * scale);
+      fibres.moveTo(x, y);
+      fibres.lineTo(x - side * (2 + random() * 6), y - (3 + random() * 11));
+    }
     for (let y = 132 + random() * 66; y < height - 48; y += 152 + random() * 52) {
       const x = fromEdge((20 + random() * 14) * scale);
       const size = scale * (.85 + random() * .46);
@@ -86,7 +93,7 @@ function makeArt(width: number, height: number, design: SheetDesign, band: numbe
       markings.addPath(motif, matrix);
     }
   }
-  return { wash, edge, markings };
+  return { wash, edge, markings, fibres };
 }
 
 export function createSheetPainter(ctx: CanvasRenderingContext2D) {
@@ -106,13 +113,16 @@ export function createSheetPainter(ctx: CanvasRenderingContext2D) {
       ctx.globalAlpha = .32;
       ctx.fillStyle = design.pigment;
       ctx.fill(sheet.wash);
-      ctx.globalAlpha = .50;
+      ctx.globalAlpha = .31;
       ctx.strokeStyle = design.ink;
-      ctx.lineWidth = 1.15;
+      ctx.lineWidth = .69;
+      ctx.stroke(sheet.fibres);
+      ctx.globalAlpha = .70;
+      ctx.lineWidth = 1.33;
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
       ctx.stroke(sheet.edge);
-      ctx.globalAlpha = .38;
+      ctx.globalAlpha = .49;
       ctx.lineWidth = 1.35;
       ctx.stroke(sheet.markings);
       ctx.restore();

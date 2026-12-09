@@ -1,4 +1,4 @@
-import onionPortrait from "./onion-portrait.svg?url";
+import { onionPortraitDataUrl } from "../../assets/world/onion-art";
 import type { UpgradeId } from "../core/types";
 
 const symbols = {
@@ -38,7 +38,7 @@ export const upgrades: Record<UpgradeId, { title: string; icon: SymbolName; meas
   Resistance: { title: "Resistencia", icon: "shield", measure: "Efecto", description: "Reduce la probabilidad de perder capas. La zona perfecta conserva su tamaño." },
 };
 
-const onionArt = `<img src="${onionPortrait}" class="notebook-onion-art" alt="" draggable="false">`;
+const onionArt = `<img src="${onionPortraitDataUrl()}" class="notebook-onion-art" alt="" draggable="false">`;
 
 const button = (action: string, content: string, style = "") =>
   `<button type="button" data-action="${action}" class="notebook-button ${style}">${content}</button>`;

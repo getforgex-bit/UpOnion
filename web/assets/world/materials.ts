@@ -46,15 +46,39 @@ function rules(ctx: DrawingContext, step: number, color: string, vertical = fals
   ctx.stroke();
 }
 
+function paperGrain(ctx: DrawingContext, random: () => number, textured: boolean) {
+  // Aglutinaciones suaves y grano fino, horneados en la tesela del material.
+  for (let wash = 0; wash < 23; wash++) {
+    const radius = 14 + random() * 28;
+    const x = radius + random() * (tileSize - radius * 2);
+    const y = radius + random() * (tileSize - radius * 2);
+    const color = wash % 3 ? "138,91,46" : "255,252,226";
+    const gradient = ctx.createRadialGradient(x, y, 1, x, y, radius);
+    gradient.addColorStop(0, `rgba(${color},${textured ? .09 : .081})`);
+    gradient.addColorStop(.62, `rgba(${color},${textured ? .041 : .036})`);
+    gradient.addColorStop(1, `rgba(${color},0)`);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+  for (const ink of ["#6c422022", "#fff9d84d"]) {
+    ctx.fillStyle = ink;
+    for (let grain = 0; grain < 1800; grain++) {
+      const length = .45 + random() * 1.3;
+      ctx.fillRect(random() * tileSize, random() * tileSize, length, length * .54);
+    }
+  }
+}
+
 export function paperTile(paper: Paper, ratio: number) {
   const side = Math.round(tileSize * ratio);
   const surface = makeSurface(side, side);
   const ctx = drawingContext(surface);
   const random = randomFor(paper === "Neutral" ? 34 : Object.keys(materials).indexOf(paper) * 179 + 303);
   ctx.scale(side / tileSize, side / tileSize);
-  ctx.fillStyle = paper === "Neutral" ? palette.paper : materials[paper].base;
+  ctx.fillStyle = paper === "Neutral" ? palette.paper : paper === "ToiletPaper" ? "#f5e4c7" : materials[paper].base;
   ctx.fillRect(0, 0, tileSize, tileSize);
-  fibres(ctx, random, 740, "rgba(77,47,33,.10)", 2.8);
+  paperGrain(ctx, random, paper === "ToiletPaper" || paper === "Kraft");
+  fibres(ctx, random, 740, "rgba(77,47,33,.12)", 2.8);
   fibres(ctx, random, 400, "rgba(255,255,249,.45)", 3.3);
 
   switch (paper) {
