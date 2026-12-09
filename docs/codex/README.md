@@ -13,10 +13,10 @@ Codex no tiene acceso directo a esta sesión. El flujo es:
 
 | Prompt | Tema | Cuándo | Paralelo con |
 |---|---|---|---|
-| CX-01 | Dirección de arte + renderer del mundo | **Ya** | CX-02 |
-| CX-02 | UI y pantallas | **Ya** | CX-01 |
-| CX-03 | Juice: audio, vibración, efectos | **Ya** | CX-01, CX-02 |
-| CX-04 | Revisión cruzada del core Rust y del balance | Tras M2 (se publicará) | — |
+| CX-01 | Dirección de arte + renderer del mundo | ✅ Integrado (`codex/cuaderno-artesanal`) | CX-02 |
+| CX-02 | UI y pantallas | ✅ Integrado (`codex/cuaderno-artesanal`) | CX-01 |
+| CX-03 | Juice: audio, vibración, efectos | ✅ Integrado (`codex/cuaderno-artesanal`) | CX-01, CX-02 |
+| CX-04 | Revisión cruzada del core Rust y del balance | **Ya** (`docs/codex/prompts/CX-04-revision-cruzada.md`) | — |
 
 Si Codex necesita algo fuera de sus carpetas (un campo nuevo en el snapshot, un evento…), lo
 escribe en `docs/codex/requests.md` en su entrega; Claude lo implementa en Rust.

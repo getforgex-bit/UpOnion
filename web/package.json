@@ -9,7 +9,8 @@
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
     "wasm": "bash ../scripts/build-wasm.sh",
-    "e2e": "node e2e/run.cjs"
+    "e2e": "node e2e/run.cjs",
+    "e2e:apk": "node e2e/apk.cjs"
   },
   "devDependencies": {
     "typescript": "7.0.2",

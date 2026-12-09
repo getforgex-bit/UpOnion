@@ -51,3 +51,13 @@ Formato: **ID — decisión** · motivo · estado. "Supuesto" = no cerrado en el
   El primer renacimiento de cebollas pasa de 2–5 min a ~10 min (experto), 8 h (medio) y 16 h (casual),
   y el de saltos de 32 h al día 4–5. El gimnasio sigue sin sustituir el ascenso (solo gimnasio: 0 m).
   Informes en `docs/balance/`. *Supuesto basado en perfiles simulados; validar con playtest.*
+- **D-21 — APK de pruebas sin Gradle.** `android/` es una sola Activity con WebView que sirve `web/dist`
+  desde `assets/www` bajo `https://appassets.androidplatform.net` (interceptando peticiones), porque
+  `file://` no permite módulos ES ni `fetch()` del `.wasm`. Se compila con aapt2 + javac + d8 + zipalign +
+  apksigner (`scripts/build-apk.sh`); sin AndroidX ni dependencias. Sin service worker dentro de la app
+  (los ficheros ya son locales). minSdk 24, targetSdk 35, firma v2+v3 con keystore de pruebas.
+  Para publicar en tiendas se migrará a Gradle/Capacitor con firma de publicación. *Vigente para pruebas.*
+- **D-22 — Diseño "cuaderno artesanal" de Codex** (CX-01/02/03, rama `codex/cuaderno-artesanal`)
+  integrado tras revisión Haiku (sin desviaciones del contrato). Se acepta permitir el zoom del
+  navegador en la web (accesibilidad); dentro del APK el zoom se desactiva en el WebView para no
+  interferir con el gesto. *Vigente.*
