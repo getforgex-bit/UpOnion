@@ -179,8 +179,8 @@ export const uiMarkup = `
     </header>
     <div class="notebook-hud-footer">
       <div class="notebook-hud-counts">
-        <span>${icon("onions")} <strong data-value="run-active"></strong> activas</span>
-        <span>${icon("reserve")} <strong data-value="run-reserves"></strong> reservas</span>
+        <span>${icon("onions")} Activas <strong data-value="run-active"></strong></span>
+        <span>${icon("reserve")} Reservas <strong data-value="run-reserves"></strong></span>
         <span><strong data-value="run-layers"></strong> capas</span>
       </div>
       <div class="notebook-timing" data-view="timing" aria-label="Precisión. La zona perfecta está en el centro.">
