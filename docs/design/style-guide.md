@@ -1,6 +1,6 @@
 # Dirección de arte de UpOnion
 
-El mundo es un cuaderno de materiales ensamblados a mano. Los recortes de pared tienen un borde oscuro y una sección visible. Los portales parecen sellos pegados sobre la hoja. La cebolla conserva la silueta del corte longitudinal y las capas quedan a la vista.
+El mundo es un cuaderno de materiales ensamblados a mano. Los recortes de pared tienen un borde oscuro y una sección visible. Los portales parecen sellos pegados sobre la hoja. La cebolla conserva la silueta del corte longitudinal y las capas quedan a la vista. Cada nivel usa el material indicado por el core y lo presenta como una hoja del cuaderno con un margen ilustrado propio.
 
 ## Paleta y tipografía
 
@@ -17,28 +17,28 @@ Usa `system-ui, sans-serif` para cifras de portal, controles y textos de apoyo. 
 ## Trazo y siluetas
 
 - Paredes con borde de 1,35 px CSS y marcas interiores de 1,05 px. El contorno varía de forma estable entre el 79 % y el 105 % del semigrosor en cada lado según `styleSeed`. Conserva los extremos del segmento y las aperturas del recorrido.
-- Cada cebolla muestra un núcleo y un anillo por capa. Al perder capas, se ve un corte más pequeño, con el núcleo crema aún visible. El rayado corto sigue los bordes irregulares de las capas. El ápice se orienta según la normal de la superficie al adherirse. Los ojos grandes y la sonrisa permanecen derechos durante el movimiento. Ocho tintas y cuatro marcas junto a la raíz permiten distinguir hasta 32 cebollas activas. Una cebolla conserva su combinación durante toda su vida activa.
+- El bulbo completo tiene un diámetro nominal de al menos 46 px CSS. Los sellos tienen al menos 52 px CSS de diámetro y el cañón, 114 px CSS de ancho. Cada cebolla muestra un núcleo y un anillo por capa. Al perder capas, se ve un corte más pequeño, con el núcleo crema aún visible. El rayado corto sigue los bordes irregulares de las capas. El ápice se orienta según la normal de la superficie al adherirse. Los ojos grandes y la sonrisa permanecen derechos durante el movimiento. Ocho tintas y cuatro marcas junto a la raíz permiten distinguir hasta 32 cebollas activas. Una cebolla conserva su combinación durante toda su vida activa.
 - El sello de capas es redondo, ciruela y marcado con arcos y `+cantidad`. El sello de clonación es angular, oliva y marcado con dos siluetas y `×factor`. La forma y el signo distinguen ambos portales aun si sus colores se perciben de manera similar.
 - El cañón de inicio usa piel ciruela, boca negra y base de madera. La tira de la capa desprendida conserva el perfil curvo del recorte de cebolla.
 - El icono de instalación lleva la cebolla ciruela sobre papel. Su variante enmascarable mantiene el bulbo dentro del área segura, sobre un fondo opaco que llega a las esquinas. [Originales vectoriales](../../web/assets/world)
 
 ## Materiales en orden de ascenso
 
-| Soporte | Papel | Regla visual |
-| --- | --- | --- |
-| Papel higiénico | `#efe7dc` | Punteado en relieve y línea perforada. El recorte tiene canto fibroso, tostado claro. |
-| Papel blanco | `#fffdf7` | Fibra fina y aire entre marcas. El recorte lleva tinta gris cálida. |
-| Papel rayado | `#f6efe3` | Guías horizontales azules cada 30 px. Canto gris azulado. |
-| Doble raya | `#f3e6dc` | Pares de guías rosadas. Canto con marcas diagonales rojas. |
-| Cuadriculado | `#ecebe3` | Cuadrícula verde apagado de 24 px con canto seccionado. |
-| Milimetrado | `#e3e6dc` | Cuadrícula auxiliar de 8 px y principal de 40 px. Trama verde densa en el canto. |
-| Papel kraft | `#cfa57a` | Fibra larga, clara y oscura sobre papel marrón. Rayado oblicuo en el recorte. |
-| Cartón corrugado | `#b88c62` | Canales verticales alternando luz y sombra. Muescas cortas en la sección. |
-| Cartulina | `#d9b3c8` | Fibra violeta de grano irregular y canto de ciruela. |
-| Papel de acuarela | `#e8d8c4` | Lavados dispersos de ciruela y verde. Canto malva apagado. |
-| Corcho | `#c4a080` | Células ocre irregulares con alto y bajo relieve. Canto oscuro punteado. |
-| Lienzo | `#e0d8c4` | Trama cruzada fina con pinceladas suavemente visibles. Marcas de urdimbre en el canto. |
-| Madera | `#a97b56` | Veta continua con nudos y líneas de grabado. Canto marrón oblicuo. |
+| Soporte | Papel | Textura y borde | Dibujo en el margen |
+| --- | --- | --- | --- |
+| Papel higiénico | `#efe7dc` | Punteado en relieve y línea perforada. El recorte tiene canto fibroso, tostado claro. | Nubes y perforaciones cosidas. |
+| Papel blanco | `#fffdf7` | Fibra fina y aire entre marcas. El recorte lleva tinta gris cálida. | Ramitas prensadas y canto rasgado. |
+| Papel rayado | `#f6efe3` | Guías horizontales azules cada 30 px. Canto gris azulado. | Plumillas y marcas de renglón. |
+| Doble raya | `#f3e6dc` | Pares de guías rosadas. Canto con marcas diagonales rojas. | Lazos de tinta y dobles guías. |
+| Cuadriculado | `#ecebe3` | Cuadrícula verde apagado de 24 px con canto seccionado. | Bocetos poligonales y líneas de construcción. |
+| Milimetrado | `#e3e6dc` | Cuadrícula auxiliar de 8 px y principal de 40 px. Trama verde densa en el canto. | Trazados de coordenadas y ejes. |
+| Papel kraft | `#cfa57a` | Fibra larga, clara y oscura sobre papel marrón. Rayado oblicuo en el recorte. | Paquetes atados y bordes de envoltorio. |
+| Cartón corrugado | `#b88c62` | Canales verticales alternando luz y sombra. Muescas cortas en la sección. | Pliegues y crestas de cartón. |
+| Cartulina | `#d9b3c8` | Fibra violeta de grano irregular y canto de ciruela. | Estrellas recortadas y esquinas de cartulina. |
+| Papel de acuarela | `#e8d8c4` | Lavados dispersos de ciruela y verde. Canto malva apagado. | Aguadas malva, gotas verdes y manchas de pigmento. |
+| Corcho | `#c4a080` | Células ocre irregulares con alto y bajo relieve. Canto oscuro punteado. | Mosaicos de corcho y cantos quebrados. |
+| Lienzo | `#e0d8c4` | Trama cruzada fina con pinceladas suavemente visibles. Marcas de urdimbre en el canto. | Puntadas cruzadas y bordado. |
+| Madera | `#a97b56` | Veta continua con nudos y líneas de grabado. Canto marrón oblicuo. | Anillos de veta y muescas talladas. |
 
 En el último 40 % de cada banda, el soporte siguiente queda a la vista desde arriba a través de un borde rasgado. Al cambiar de banda se disipa una última fibra. La textura sigue la cámara a escala reducida. Pasada la madera, se sigue el orden que indique el snapshot.
 
@@ -47,8 +47,10 @@ En el último 40 % de cada banda, el soporte siguiente queda a la vista desde ar
 - La guía punteada de puntería sale de cada cebolla adherida y toma el color de su precisión. Los impactos elevan los puntos durante unos 690 ms. El rasgado de capa cae y gira durante 540 ms.
 - Las capas y los clones nuevos llevan una pequeña ráfaga de tinta. Una reserva produce un sello punteado y una pérdida deja una marca rosa apagado. Los efectos duran menos de un segundo y se anclan en el mundo.
 - Con `prefers-reduced-motion` se omite el desplazamiento del fondo, la rotación de cebollas en vuelo y la fibra residual de cambio de material. El feedback queda anclado en su sitio y desaparece por fundido breve.
-- Se precalculan hasta cuatro texturas a la densidad de píxel del dispositivo. Las teselas se copian alineadas al píxel durante el desplazamiento. La geometría de las paredes y los sprites de cebolla tienen cachés acotadas. Las pegatinas SVG se cargan con la aplicación. El renderer usa el tamaño de pantalla en píxeles CSS y redibuja a la densidad del dispositivo.
+- Se precalculan hasta cuatro texturas a la densidad de píxel del dispositivo. Las teselas se copian alineadas al píxel durante el desplazamiento. La geometría de paredes, márgenes y sprites tiene cachés acotadas. La ilustración del siguiente soporte aparece junto con su propio margen al rasgarse la hoja. Las pegatinas SVG se cargan con la aplicación. El renderer usa el tamaño de pantalla en píxeles CSS y redibuja a la densidad del dispositivo.
 
 ## Escenas de referencia
 
 Capturas de Chromium a 412 × 915, con el HUD de depuración oculto para ver el arte. [Cañón de inicio](screens/ascent.png) · [Ocho cebollas y sellos](screens/clones.png) · [Núcleo expuesto](screens/lowlayers.png) · [Madera y transición al kraft](screens/late.png)
+
+[Lámina comparativa de los trece niveles](screens/niveles.jpg), capturada con la misma escena de prueba para apreciar el cambio de soporte.
