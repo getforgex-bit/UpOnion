@@ -1,5 +1,4 @@
-// Tokens de diseño SEMILLA, tomados de la paleta del GDD v0.1. Codex (CX-01) es dueño
-// de este fichero y de tokens.css: puede refinarlos; la UI (CX-02) solo los consume.
+// Paleta de cuaderno artesanal del GDD v0.1, compartida por el mundo y la interfaz.
 import type { Grade, MaterialId } from "../core/types";
 
 export const palette = {
