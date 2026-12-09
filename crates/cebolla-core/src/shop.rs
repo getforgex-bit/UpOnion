@@ -117,13 +117,16 @@ mod tests {
         assert_eq!(snapshot, (s.clone(), w.clone(), ev.len()));
         assert_eq!(w.ascent_points, 5.0);
         assert!(s.drag_mult(&c) >= 0.1);
-        assert!((s.drag_mult(&c) - (1.0 - c.shop.reach.per_level).powi(15).max(0.1)).abs() < 1e-6);
+        assert!(
+            (s.drag_mult(&c) - (1.0 - c.shop.reach.per_level).powi(c.shop.reach.max_level as i32).max(0.1)).abs()
+                < 1e-6
+        );
         assert!(matches!(ev[0], GameEvent::UpgradeBought { id: UpgradeId::Reach, level: 1 }));
 
         s.levels = [10, 0, 5, 40];
         assert!((s.power_mult(&c) - (1.0 + c.shop.power.per_level * 10.0)).abs() < 1e-6);
         assert!((s.start_height(&c) - (c.start.base_height + c.shop.start_impulse.per_level * 5.0)).abs() < 1e-6);
-        assert!((s.resistance(&c) - 0.95).abs() < 1e-6);
+        assert!((s.resistance(&c) - (c.shop.resistance.per_level * 40.0).min(0.95)).abs() < 1e-6);
         assert_eq!(Shop::default().start_height(&c), c.start.base_height);
     }
 

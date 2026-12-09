@@ -19,6 +19,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cebolla-sim"
+version = "0.1.0"
+dependencies = [
+ "cebolla-core",
+]
+
+[[package]]
 name = "cebolla-wasm"
 version = "0.1.0"
 dependencies = [

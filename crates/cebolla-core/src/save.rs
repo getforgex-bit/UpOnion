@@ -127,8 +127,10 @@ pub fn apply_offline(save: &mut SaveData, now_ms: f64, cfg: &Config) -> Option<G
     if seconds < 1.0 {
         return None;
     }
-    let xp = save.jump.add_offline(seconds, cfg);
-    let launch_points = save.cannon.add_offline(seconds, &mut save.wallet, cfg);
+    // Las máquinas rinden una fracción de su ritmo online mientras no se juega.
+    let productive = seconds * cfg.offline.efficiency.clamp(0.0, 1.0);
+    let xp = save.jump.add_offline(productive, cfg);
+    let launch_points = save.cannon.add_offline(productive, &mut save.wallet, cfg);
     if xp > 0.0 || launch_points > 0.0 { Some(GameEvent::OfflineGains { seconds, xp, launch_points }) } else { None }
 }
 
@@ -176,7 +178,8 @@ mod tests {
 
     #[test]
     fn offline_credits_and_cap() {
-        let c = Config::default();
+        let mut c = Config::default();
+        c.offline.efficiency = 1.0;
         let mut s = SaveData::new(&c, 1, 0.0);
         let g = apply_offline(&mut s, 10_000.0, &c);
         assert_eq!(
@@ -197,6 +200,26 @@ mod tests {
         };
         assert_eq!(seconds, c.offline.max_hours * 3600.0);
         assert_eq!(s.last_seen_ms, week);
+    }
+
+    #[test]
+    fn offline_efficiency_scales_production_not_elapsed_time() {
+        let mut c = Config::default();
+        c.offline.efficiency = 0.5;
+        let mut s = SaveData::new(&c, 1, 0.0);
+        let Some(GameEvent::OfflineGains { seconds, xp, launch_points }) = apply_offline(&mut s, 60_000.0, &c) else {
+            panic!("debía haber ganancias");
+        };
+        assert_eq!(seconds, 60.0);
+        assert_eq!(xp, 30.0 * c.jump.base_xp_per_jump / c.jump.interval_s as f64);
+        assert_eq!(launch_points, (30.0 / c.cannon.interval_s as f64).floor() * c.cannon.points_per_shot);
+        // Valores fuera de rango se acotan a 0..=1.
+        c.offline.efficiency = 7.0;
+        let mut s = SaveData::new(&c, 1, 0.0);
+        let Some(GameEvent::OfflineGains { xp, .. }) = apply_offline(&mut s, 60_000.0, &c) else {
+            panic!("debía haber ganancias");
+        };
+        assert_eq!(xp, 60.0 * c.jump.base_xp_per_jump / c.jump.interval_s as f64);
     }
 
     #[test]

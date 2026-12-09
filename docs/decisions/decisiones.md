@@ -40,3 +40,14 @@ Formato: **ID — decisión** · motivo · estado. "Supuesto" = no cerrado en el
   el destino" (GDD §02). *Supuesto; revisar en playtest (Codex puede añadir un efecto de "voltereta").*
 - **D-19 — Entradas no finitas** (NaN/inf en tiempo, reloj o puntero) se ignoran en la fachada `Game`
   para que nunca lleguen al guardado. *Vigente.*
+- **D-20 — Balance v1 con `cebolla-sim`** (30 días, 4 perfiles, semilla 1, mundo real). El balance
+  inicial desbocaba el multiplicador (×1e48 a 30 días) y la XP dependía en un 98 % del offline. Cambios:
+  `jump.base_xp_per_jump` 2→1, `jump.rebirth_xp_factor` 2→1,5, círculos ×3→×12 y dorados ×10→×40,
+  nuevo `offline.efficiency = 0.5` (las máquinas rinden la mitad sin jugar; el tope sigue en 8 h),
+  `onion.start_layers` 3→4, `onion.start_reserves` 0→1, `onion.stage_cap_base` 10→16,
+  `timing.keep_layer_chance` [1; 0,75; 0,25; 0]→[1; 0,85; 0,5; 0,1] y tienda Alcance 0,06/15→0,04/25 y
+  Resistencia 0,03/20→0,02/30 (mismo techo, más niveles). **Se mantiene `multiplier_base = 1.01`** del
+  GDD; a 30 días el multiplicador queda en ×125–152, en línea con el ejemplo ×144,77 (N = 500) del GDD.
+  El primer renacimiento de cebollas pasa de 2–5 min a ~10 min (experto), 8 h (medio) y 16 h (casual),
+  y el de saltos de 32 h al día 4–5. El gimnasio sigue sin sustituir el ascenso (solo gimnasio: 0 m).
+  Informes en `docs/balance/`. *Supuesto basado en perfiles simulados; validar con playtest.*

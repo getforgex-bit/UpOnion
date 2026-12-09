@@ -1,0 +1,10 @@
+[package]
+name = "cebolla-sim"
+description = "Simulador de jugadores para validar la economía de Proyecto Cebolla."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cebolla-core = { path = "../cebolla-core" }

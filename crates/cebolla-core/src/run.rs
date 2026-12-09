@@ -635,10 +635,12 @@ mod tests {
             }
             lost as f32 / trials as f32
         };
+        let p_lose = |g: Grade| 1.0 - cfg.timing.keep_layer_chance[g.index()];
         assert_eq!(rate(Grade::Perfect, 0.0), 0.0);
-        assert!((rate(Grade::Excellent, 0.0) - 0.25).abs() < 0.04);
-        assert!((rate(Grade::Good, 0.0) - 0.75).abs() < 0.04);
-        assert!((rate(Grade::Good, 0.5) - 0.375).abs() < 0.04);
+        assert!((rate(Grade::Excellent, 0.0) - p_lose(Grade::Excellent)).abs() < 0.04);
+        assert!((rate(Grade::Good, 0.0) - p_lose(Grade::Good)).abs() < 0.04);
+        assert!((rate(Grade::Good, 0.5) - p_lose(Grade::Good) * 0.5).abs() < 0.04);
+        assert!((rate(Grade::Poor, 0.0) - p_lose(Grade::Poor)).abs() < 0.04);
     }
 
     #[test]

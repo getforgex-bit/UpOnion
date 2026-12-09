@@ -124,6 +124,13 @@ pub struct CannonConfig {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct OfflineConfig {
     pub max_hours: f64,
+    /// Fracción de la producción online que rinden las máquinas sin jugar (0..=1).
+    #[serde(default = "full_efficiency")]
+    pub efficiency: f64,
+}
+
+fn full_efficiency() -> f64 {
+    1.0
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

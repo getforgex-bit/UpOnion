@@ -50,7 +50,7 @@ perfect = 0.05               # semianchos de zona respecto al centro de la barra
 excellent = 0.15
 good = 0.30
 points_mult = [3.0, 2.0, 1.0, 0.5]     # GDD: ejemplo de referencia
-keep_layer_chance = [1.0, 0.75, 0.25, 0.0]
+keep_layer_chance = [1.0, 0.85, 0.5, 0.1]
 
 [score]
 base_points = 10.0
@@ -59,29 +59,29 @@ combo_step = 0.1             # +10 % por perfecto encadenado
 combo_max = 2.0
 
 [onion]
-start_layers = 3             # SUPUESTO
+start_layers = 4             # SUPUESTO
 layer_cost_base = 50.0       # coste de la capa k-ésima de la etapa: base * growth^k
 layer_cost_growth = 1.5
-stage_cap_base = 10          # límite de capas en la etapa 0 (SUPUESTO)
+stage_cap_base = 16          # límite de capas en la etapa 0 (SUPUESTO)
 stage_cap_step = 5           # +5 de límite por renacimiento de cebollas
-start_reserves = 0           # SUPUESTO
+start_reserves = 1           # SUPUESTO
 reserves_per_rebirth = 1
 
 [jump]
 interval_s = 1.0
-base_xp_per_jump = 2.0
+base_xp_per_jump = 1.0
 xp_level_base = 5.0          # XP para pasar del nivel L: base * (L + 1)^exp (SUPUESTO)
 xp_level_exp = 1.5
 multiplier_base = 1.01       # M = base^N (GDD)
 level_cap_base = 100         # GDD: ejemplo 100 -> 200
 level_cap_step = 100
-rebirth_xp_factor = 2.0      # GDD: ejemplo doble experiencia por salto
+rebirth_xp_factor = 1.5      # GDD: ejemplo doble experiencia por salto
 circle_spawn_min_s = 2.0
 circle_spawn_max_s = 4.5
 circle_life_s = 2.5
-circle_xp_mult = 3.0         # un círculo da base_xp * mult (SUPUESTO)
+circle_xp_mult = 12.0         # un círculo da base_xp * mult (SUPUESTO)
 golden_chance = 0.1
-golden_xp_mult = 10.0
+golden_xp_mult = 40.0
 max_circles = 3
 
 [cannon]
@@ -90,6 +90,7 @@ points_per_shot = 1.0
 start_reward = 3.0           # menor que la producción del gimnasio (GDD)
 
 [offline]
+efficiency = 0.5
 max_hours = 8.0              # SUPUESTO (GDD: periodo limitado por definir)
 
 # Tienda de lanzamiento: coste nivel L = base_cost * growth^L
@@ -102,8 +103,8 @@ max_level = 50
 [shop.reach]                 # -per_level de arrastre horizontal (multiplicativo, mínimo 0.1)
 base_cost = 10.0
 growth = 1.35
-per_level = 0.06
-max_level = 15
+per_level = 0.04
+max_level = 25
 
 [shop.start_impulse]         # +per_level metros de altura del cañón de inicio
 base_cost = 8.0
@@ -114,8 +115,8 @@ max_level = 100
 [shop.resistance]            # -per_level de probabilidad de perder capa (no toca la zona perfecta)
 base_cost = 15.0
 growth = 1.4
-per_level = 0.03
-max_level = 20
+per_level = 0.02
+max_level = 30
 
 [start]
 base_height = 4.0            # altura del cañón de inicio sin mejoras

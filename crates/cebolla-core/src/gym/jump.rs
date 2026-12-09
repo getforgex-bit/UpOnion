@@ -371,7 +371,11 @@ mod tests {
         assert_eq!(j.level_cap(&c), 5);
         assert_eq!(
             ev,
-            vec![GameEvent::JumpRebirth { rebirths: 1, level_cap: 5, xp_per_jump: c.jump.base_xp_per_jump * 2.0 }]
+            vec![GameEvent::JumpRebirth {
+                rebirths: 1,
+                level_cap: 5,
+                xp_per_jump: c.jump.base_xp_per_jump * c.jump.rebirth_xp_factor
+            }]
         );
     }
 
